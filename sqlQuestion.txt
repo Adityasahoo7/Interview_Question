@@ -1,0 +1,35 @@
+primary key vs forign key
+primary key vs unique key
+isolation level
+# vs ## vs @ table in sql
+rank vs dence rank vs row number in sql
+use of having cluse
+Stored procedure vs function
+table value function vs scaller value function
+Clustered vs non clustered (indexing)
+All types of join
+identity(1,1)
+Exception handling in store procedure
+how to handle deadlock
+CTE common table expresion
+varchar vs nvarchar
+null vs isnull
+difference between drop vs delete vs truncate
+Partation in sql
+nth highest salary 
+delete duplicate record
+Normalization
+ACID property 
+how to optimize store procedure
+insert into temptable vs select into temptable
+
+
+
+also give industry level example and answer like netrview specific in simple words
+
+
+
+
+
+
+
