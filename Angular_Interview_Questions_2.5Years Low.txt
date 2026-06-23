@@ -1,0 +1,2480 @@
+============================================================
+   ANGULAR INTERVIEW QUESTIONS & ANSWERS
+   For: .NET Full Stack Developer | 2.5 Years Experience
+   Skills: Angular, ASP.NET Core, Web API, SQL Server, Azure
+============================================================
+
+---------------------------------------
+SECTION 1: ANGULAR BASICS & FUNDAMENTALS
+---------------------------------------
+
+* Question 1
+  What is Angular? Why do we use it?
+* Answer->
+  Angular is a front-end framework made by Google. We use it to build single-page applications (SPA).
+  Instead of loading a new page every time user clicks something, Angular updates only the required part of the page. This makes the app very fast.
+
+  Real Example: In our enterprise project, we used Angular to build an Employee Management Portal. When user clicks on "Employee List", only the table section updates — not the full page. This gave a smooth and fast experience.
+
+  Key benefits:
+  - Two-way data binding (UI and code stay in sync)
+  - Component-based structure (easy to manage large apps)
+  - Works perfectly with ASP.NET Core Web API as backend
+
+
+* Question 2
+  What is the difference between AngularJS and Angular?
+* Answer->
+  AngularJS is the old version (version 1). Angular (version 2 and above) is completely rewritten.
+
+  Key Differences:
+  - AngularJS uses JavaScript. Angular uses TypeScript.
+  - AngularJS uses controllers and $scope. Angular uses components.
+  - Angular is much faster and supports mobile apps.
+  - Angular has better support for large enterprise projects.
+
+  In our projects, we always use Angular (latest version) because it is more structured and easy to maintain in big teams.
+
+
+* Question 3
+  What is TypeScript? Why does Angular use it?
+* Answer->
+  TypeScript is a superset of JavaScript. It adds "types" to JavaScript. So instead of just writing a variable, we say what type it is — number, string, boolean, etc.
+
+  Why Angular uses TypeScript:
+  - It catches errors during coding itself (before running the app)
+  - Better code suggestions in VS Code
+  - Easy to maintain big codebase in teams
+
+  Example:
+  In JavaScript:  let age = "25";  // No error, but wrong!
+  In TypeScript:  let age: number = "25";  // Error shown immediately!
+
+  In enterprise projects with 10+ developers, TypeScript saves a lot of time by catching bugs early.
+
+
+* Question 4
+  What is a Component in Angular?
+* Answer->
+  A Component is the basic building block of Angular. Every screen or UI part is a component.
+  Each component has 3 parts:
+  1. HTML file (template) - what user sees
+  2. TypeScript file (logic) - how it works
+  3. CSS file (styles) - how it looks
+
+  Example:
+  In our HR portal, we had separate components like:
+  - EmployeeListComponent
+  - EmployeeDetailComponent
+  - DashboardComponent
+
+  Each component handles its own responsibility. This makes the code clean and easy to test.
+
+
+* Question 5
+  What is a Module in Angular?
+* Answer->
+  A Module is a container that groups related components, services, and other code together.
+
+  Every Angular app has at least one module — AppModule (root module).
+  For large projects, we create Feature Modules like:
+  - EmployeeModule
+  - PayrollModule
+  - AuthModule
+
+  This is called Lazy Loading — we load only the module the user needs, not everything at once. This improves performance of large enterprise apps.
+
+
+* Question 6
+  What is Data Binding in Angular? Explain types.
+* Answer->
+  Data Binding means connecting the TypeScript code (component) with the HTML (template).
+
+  There are 4 types:
+
+  1. Interpolation ( {{ }} ) - Show data from TypeScript to HTML
+     Example: <h1>Welcome {{userName}}</h1>
+
+  2. Property Binding ( [ ] ) - Bind property from TypeScript to HTML element
+     Example: <input [value]="employeeName">
+
+  3. Event Binding ( ( ) ) - Call TypeScript method when user does something
+     Example: <button (click)="saveEmployee()">Save</button>
+
+  4. Two-Way Binding ( [(ngModel)] ) - Both HTML and TypeScript stay in sync
+     Example: <input [(ngModel)]="employeeName">
+     If user types something, TypeScript variable also updates. If TypeScript changes, HTML also updates.
+
+  In our employee form, we used two-way binding with ngModel so the form and the object always stay in sync.
+
+
+* Question 7
+  What is Interpolation in Angular?
+* Answer->
+  Interpolation means showing TypeScript variable values inside HTML using double curly braces {{ }}.
+
+  Example:
+  TypeScript: employeeName = "Rahul Sharma";
+  HTML: <p>Hello, {{employeeName}}!</p>
+  Output: Hello, Rahul Sharma!
+
+  We can also do simple calculations:
+  <p>Total: {{price * quantity}}</p>
+
+  Note: Interpolation is one-way — from TypeScript to HTML only.
+
+
+* Question 8
+  What is the difference between ngOnInit() and constructor()?
+* Answer->
+  Constructor is a basic TypeScript/JavaScript feature. It runs first when the class is created. We use it mainly for Dependency Injection (injecting services).
+
+  ngOnInit() is an Angular lifecycle hook. It runs after Angular has set up all the input properties of the component. We use it to load data, call APIs, etc.
+
+  Example in our project:
+  constructor(private employeeService: EmployeeService) { }
+  // Injecting service in constructor
+
+  ngOnInit() {
+    this.loadEmployeeList(); // Calling API when component is ready
+  }
+
+  Simple rule: Use constructor for DI, use ngOnInit for data loading.
+
+
+* Question 9
+  What are Angular Lifecycle Hooks?
+* Answer->
+  Lifecycle Hooks are special methods that Angular calls at different stages of a component's life.
+
+  Important Hooks:
+  1. ngOnChanges() - Runs when input property changes
+  2. ngOnInit() - Runs once when component is ready (most used)
+  3. ngDoCheck() - Runs on every change detection cycle
+  4. ngAfterViewInit() - Runs after component's HTML is loaded
+  5. ngOnDestroy() - Runs just before component is removed
+
+  Real Example: In our project, we used ngOnDestroy() to unsubscribe from Observables to prevent memory leaks when the user navigates away from the employee page.
+
+
+* Question 10
+  What is a Directive in Angular? Types?
+* Answer->
+  Directive is a way to give special instructions to HTML elements.
+
+  3 Types:
+
+  1. Component Directive - Components themselves are directives with a template.
+
+  2. Structural Directives - Change the DOM structure (add/remove elements)
+     - *ngIf - Show/hide element
+     - *ngFor - Loop through a list
+     - *ngSwitch - Switch between views
+
+  3. Attribute Directives - Change appearance/behavior of element
+     - ngClass - Add/remove CSS classes
+     - ngStyle - Add inline styles
+
+  Example from our project:
+  <tr *ngFor="let emp of employeeList">
+    <td>{{emp.name}}</td>
+    <td [ngClass]="{'active': emp.isActive, 'inactive': !emp.isActive}">{{emp.status}}</td>
+  </tr>
+
+
+---------------------------------------
+SECTION 2: SERVICES & DEPENDENCY INJECTION
+---------------------------------------
+
+* Question 11
+  What is a Service in Angular?
+* Answer->
+  A Service is a class that contains business logic, API calls, or shared data that multiple components can use.
+
+  Why use Services?
+  - To avoid writing same code in multiple components
+  - To keep components clean (only UI logic in component)
+  - To share data between components
+
+  Example:
+  In our project, we created EmployeeService with methods like:
+  - getEmployees() - Get list from Web API
+  - getEmployeeById(id) - Get single employee
+  - saveEmployee(data) - Save to database
+
+  Any component that needs employee data just injects this service. No duplicate code!
+
+
+* Question 12
+  What is Dependency Injection (DI) in Angular?
+* Answer->
+  Dependency Injection means Angular automatically provides the objects (services) that a component needs. We don't create objects manually — Angular handles it.
+
+  Example:
+  Instead of:
+  let service = new EmployeeService(); // Manual creation - Bad practice
+
+  We do:
+  constructor(private employeeService: EmployeeService) { }
+  // Angular automatically creates and provides the service
+
+  Benefits:
+  - Easy to test (we can provide mock services in tests)
+  - Angular manages the lifecycle of services
+  - Single instance is shared across components (Singleton)
+
+  This is a very important concept in enterprise projects for clean architecture.
+
+
+* Question 13
+  What is providedIn: 'root' in Angular Service?
+* Answer->
+  When we write @Injectable({ providedIn: 'root' }), it means the service is available to the entire application — all components can use it.
+
+  Angular creates only ONE instance of this service (Singleton pattern). All components share the same instance.
+
+  Example:
+  @Injectable({ providedIn: 'root' })
+  export class AuthService {
+    isLoggedIn = false;
+  }
+
+  In our enterprise app, AuthService was provided in root so all components could check if user is logged in without creating multiple instances.
+
+
+* Question 14
+  What is the difference between providedIn root vs module level service?
+* Answer->
+  providedIn: 'root' - Service is available everywhere in the app. One shared instance.
+
+  Module level - Service is provided inside a specific module's providers array. Only components of that module can use it.
+
+  Example:
+  In our HR Portal, AuthService was in root (used by all modules).
+  But ReportGenerationService was provided only in ReportModule because only Report pages needed it. This also helps in Lazy Loading — the service loads only when that module loads.
+
+
+* Question 15
+  How do you call an API in Angular?
+* Answer->
+  We use HttpClient module to call APIs in Angular.
+
+  Step 1: Import HttpClientModule in AppModule
+  Step 2: Inject HttpClient in Service
+  Step 3: Call the API method
+
+  Example from our project:
+  @Injectable({ providedIn: 'root' })
+  export class EmployeeService {
+    constructor(private http: HttpClient) {}
+
+    getEmployees(): Observable<Employee[]> {
+      return this.http.get<Employee[]>('https://api.ourcompany.com/api/employees');
+    }
+
+    saveEmployee(employee: Employee): Observable<any> {
+      return this.http.post('https://api.ourcompany.com/api/employees', employee);
+    }
+  }
+
+  This connects our Angular frontend to our ASP.NET Core Web API backend.
+
+
+---------------------------------------
+SECTION 3: ROUTING & NAVIGATION
+---------------------------------------
+
+* Question 16
+  What is Routing in Angular?
+* Answer->
+  Routing means navigating between different pages/views in Angular without refreshing the browser.
+
+  Since Angular is a Single Page Application, routing just shows/hides components — it doesn't reload the page.
+
+  Example from our HR project:
+  Routes:
+  - /login → LoginComponent
+  - /dashboard → DashboardComponent
+  - /employees → EmployeeListComponent
+  - /employees/:id → EmployeeDetailComponent
+
+  User clicks a menu item → URL changes → Angular shows correct component. Very fast and smooth.
+
+
+* Question 17
+  What is RouterOutlet?
+* Answer->
+  RouterOutlet is a placeholder in HTML where Angular displays the current route's component.
+
+  In app.component.html:
+  <nav>Menu here...</nav>
+  <router-outlet></router-outlet>  ← Component loads here
+
+  When user goes to /employees, EmployeeListComponent loads inside <router-outlet>. Menu stays the same. Only content area changes.
+
+  This is what makes Angular feel like a fast, smooth app.
+
+
+* Question 18
+  What is Lazy Loading in Angular?
+* Answer->
+  Lazy Loading means loading a module only when the user actually navigates to that route — not at the start.
+
+  Without Lazy Loading: Everything loads when app starts → slow initial load
+  With Lazy Loading: Only loads when needed → fast initial load
+
+  Example from our enterprise project:
+  {
+    path: 'payroll',
+    loadChildren: () => import('./payroll/payroll.module').then(m => m.PayrollModule)
+  }
+
+  Payroll module only loads when user goes to /payroll. This improved our initial page load time by almost 40%.
+
+
+* Question 19
+  What is Route Guard? Types?
+* Answer->
+  Route Guard controls whether user can access a particular route or not.
+
+  Types:
+  1. CanActivate - Can user visit this route? (used for authentication)
+  2. CanDeactivate - Can user leave this route? (used for unsaved form warning)
+  3. CanLoad - Can the lazy module be loaded?
+  4. Resolve - Load data before route activates
+
+  Real Example from our project:
+  We used AuthGuard (CanActivate) to protect all routes. If user is not logged in and tries to go to /dashboard, the guard redirects them to /login.
+
+  canActivate(route, state) {
+    if (this.authService.isLoggedIn) {
+      return true;
+    }
+    this.router.navigate(['/login']);
+    return false;
+  }
+
+
+* Question 20
+  What is the difference between queryParams and route params?
+* Answer->
+  Route Params: Part of the URL path. Used for required data.
+  Example: /employees/101 → 101 is employee ID
+
+  Query Params: Come after ? in URL. Used for optional data like filters.
+  Example: /employees?department=IT&status=active
+
+  In our project:
+  - We used route params to get employee details: /employee/101
+  - We used query params for search/filter on list page: /employees?search=rahul
+
+  Getting route param: this.route.snapshot.paramMap.get('id')
+  Getting query param: this.route.snapshot.queryParamMap.get('department')
+
+
+---------------------------------------
+SECTION 4: FORMS
+---------------------------------------
+
+* Question 21
+  What are the two types of forms in Angular?
+* Answer->
+  1. Template Driven Forms - Form logic is written in HTML template using ngModel. Simple and less code. Good for simple forms.
+
+  2. Reactive Forms - Form logic is written in TypeScript. More control, better validation, better for complex forms.
+
+  In enterprise projects, we prefer Reactive Forms because:
+  - Easier to add dynamic validations
+  - Better unit testing
+  - More control over form data
+
+  Example: Our Employee Onboarding Form with 20+ fields used Reactive Forms for better control and validation.
+
+
+* Question 22
+  What is FormGroup and FormControl?
+* Answer->
+  FormControl - Represents a single form field (like one input box)
+  FormGroup - Represents a group of FormControls (like the whole form)
+
+  Example from our Employee Form:
+  this.employeeForm = new FormGroup({
+    firstName: new FormControl('', [Validators.required, Validators.minLength(2)]),
+    lastName: new FormControl('', Validators.required),
+    email: new FormControl('', [Validators.required, Validators.email]),
+    department: new FormControl('', Validators.required)
+  });
+
+  We can then check: this.employeeForm.valid to know if all fields are filled correctly.
+
+
+* Question 23
+  What is FormBuilder in Angular?
+* Answer->
+  FormBuilder is a helper service that makes creating Reactive Forms easier. Less code to write.
+
+  Without FormBuilder:
+  new FormGroup({ name: new FormControl('') })
+
+  With FormBuilder (shorter):
+  this.fb.group({ name: [''] })
+
+  Example from our project:
+  constructor(private fb: FormBuilder) {}
+
+  ngOnInit() {
+    this.employeeForm = this.fb.group({
+      name: ['', Validators.required],
+      email: ['', [Validators.required, Validators.email]],
+      salary: ['', [Validators.required, Validators.min(10000)]]
+    });
+  }
+
+  FormBuilder is just a shortcut — the result is same as using FormGroup and FormControl directly.
+
+
+* Question 24
+  What are Validators in Angular Forms?
+* Answer->
+  Validators are rules that check if form data is correct before submitting.
+
+  Built-in Validators:
+  - Validators.required - Field must not be empty
+  - Validators.email - Must be valid email format
+  - Validators.minLength(5) - Minimum 5 characters
+  - Validators.maxLength(50) - Maximum 50 characters
+  - Validators.min(0) - Number must be >= 0
+  - Validators.pattern('regex') - Must match pattern
+
+  Custom Validator Example from our project:
+  We created a custom validator to check if employee ID already exists in database before saving.
+
+  Example in HTML:
+  <div *ngIf="employeeForm.get('email').hasError('required')">
+    Email is required
+  </div>
+
+
+* Question 25
+  What is the difference between touched, dirty, and pristine in Angular Forms?
+* Answer->
+  pristine - User has NOT changed any value yet. Form is in original state.
+  dirty - User HAS changed at least one value.
+  touched - User clicked on a field and then clicked away (lost focus).
+  untouched - User has not clicked on the field yet.
+
+  We use these to show error messages smartly:
+  Show error only when field is touched (user clicked it):
+  <div *ngIf="emailField.invalid && emailField.touched">
+    Please enter valid email
+  </div>
+
+  This way, errors don't show before user even tries to fill the form — better user experience.
+
+
+---------------------------------------
+SECTION 5: RXJS & OBSERVABLES
+---------------------------------------
+
+* Question 26
+  What is an Observable in Angular?
+* Answer->
+  Observable is a way to handle data that comes over time — like API responses, user events, etc.
+
+  Think of it like a TV channel. You subscribe to a channel (Observable) and it keeps giving you shows (data). You can unsubscribe anytime.
+
+  Example:
+  this.employeeService.getEmployees().subscribe({
+    next: (data) => { this.employees = data; },
+    error: (err) => { console.log('Error:', err); },
+    complete: () => { console.log('Done!'); }
+  });
+
+  In Angular, HttpClient returns Observables. That's why we use .subscribe() to get the API response.
+
+
+* Question 27
+  What is the difference between Observable and Promise?
+* Answer->
+  Promise - Handles ONE future value. Cannot be cancelled.
+  Observable - Handles MULTIPLE values over time. Can be cancelled (unsubscribe).
+
+  Key Differences:
+  - Promise executes immediately. Observable is lazy (only runs when subscribed).
+  - Observable can emit multiple values (like real-time data). Promise gives one value.
+  - Observable can be cancelled using unsubscribe(). Promise cannot be cancelled.
+  - RxJS operators (map, filter, etc.) work with Observables.
+
+  In enterprise apps, we prefer Observables because:
+  - API calls, WebSockets, real-time notifications — all work better with Observables.
+  - We can use powerful operators like switchMap, mergeMap, debounceTime, etc.
+
+
+* Question 28
+  What is RxJS? Name some common operators.
+* Answer->
+  RxJS (Reactive Extensions for JavaScript) is a library for working with Observables. It gives us many operators to transform, filter, and combine data streams.
+
+  Common Operators we used in projects:
+
+  - map() - Transform each value (like Array.map)
+  - filter() - Filter values based on condition
+  - tap() - Do something without changing the data (like console.log)
+  - switchMap() - Cancel previous call and make new API call (used in search)
+  - mergeMap() - Make multiple API calls in parallel
+  - forkJoin() - Wait for multiple Observables to complete
+  - debounceTime() - Wait before processing (used in search bar)
+  - catchError() - Handle errors gracefully
+  - takeUntil() - Unsubscribe when another Observable emits
+
+  Example from our project:
+  Search with debounceTime — wait 300ms after user stops typing, then call API.
+
+
+* Question 29
+  What is switchMap? When do you use it?
+* Answer->
+  switchMap cancels the previous Observable and subscribes to a new one. It switches to the latest.
+
+  Perfect for: Search boxes, autocomplete, any case where user input triggers API calls.
+
+  Real Example from our project:
+  We had a search box for employees. If user types "Ra", we call API. If they quickly type "Rah" before first response comes, switchMap cancels the "Ra" request and makes new "Rah" request.
+
+  this.searchControl.valueChanges.pipe(
+    debounceTime(300),
+    switchMap(searchText => this.employeeService.search(searchText))
+  ).subscribe(results => this.employees = results);
+
+  Without switchMap, old API responses could override new ones — wrong results shown!
+
+
+* Question 30
+  What is forkJoin? When do you use it?
+* Answer->
+  forkJoin waits for ALL Observables to complete, then emits all results together. Like Promise.all().
+
+  Use when: You need data from multiple APIs before showing a page.
+
+  Example from our project:
+  Employee detail page needed Employee data + Department list + Role list at the same time.
+
+  forkJoin({
+    employee: this.employeeService.getById(id),
+    departments: this.deptService.getAll(),
+    roles: this.roleService.getAll()
+  }).subscribe(({ employee, departments, roles }) => {
+    this.employee = employee;
+    this.departments = departments;
+    this.roles = roles;
+  });
+
+  All 3 API calls run in parallel. Page loads faster!
+
+
+* Question 31
+  What is the Subject in RxJS?
+* Answer->
+  Subject is both an Observable AND an Observer. It can emit values AND be subscribed to.
+
+  Use case: To share data/events between components that don't have parent-child relationship.
+
+  Example from our project:
+  We used BehaviorSubject to share logged-in user information across all components.
+
+  In AuthService:
+  currentUser = new BehaviorSubject<User>(null);
+
+  To update: this.currentUser.next(loggedInUser);
+  To read: this.authService.currentUser.subscribe(user => this.user = user);
+
+  Types of Subjects:
+  - Subject - Basic, no initial value
+  - BehaviorSubject - Has initial value, new subscribers get latest value
+  - ReplaySubject - Stores last N values for new subscribers
+
+
+* Question 32
+  What is the async pipe in Angular?
+* Answer->
+  async pipe subscribes to an Observable in HTML template automatically. When component destroys, it unsubscribes automatically too — no memory leaks!
+
+  Without async pipe:
+  ngOnInit() {
+    this.service.getEmployees().subscribe(data => this.employees = data);
+  }
+  HTML: <tr *ngFor="let emp of employees">
+
+  With async pipe:
+  employees$ = this.service.getEmployees(); // Observable, not subscribed yet
+  HTML: <tr *ngFor="let emp of employees$ | async">
+
+  Benefits:
+  - Automatic unsubscription (no memory leak)
+  - Works well with OnPush change detection
+  - Cleaner code
+
+
+---------------------------------------
+SECTION 6: ANGULAR ADVANCED CONCEPTS
+---------------------------------------
+
+* Question 33
+  What is Change Detection in Angular?
+* Answer->
+  Change Detection is how Angular checks if any data has changed and updates the UI accordingly.
+
+  By default, Angular checks ALL components from top to bottom whenever any event happens (click, API response, timer, etc.). This is Default strategy.
+
+  For better performance, we use OnPush strategy:
+  @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush
+  })
+
+  With OnPush, Angular only checks the component when:
+  - An @Input() value changes
+  - An event happens inside the component
+  - An Observable with async pipe emits
+
+  In our large enterprise dashboard with 50+ components, using OnPush improved rendering performance significantly.
+
+
+* Question 34
+  What is the difference between Default and OnPush Change Detection?
+* Answer->
+  Default Strategy:
+  - Angular checks all components every time any event fires
+  - Simple to use but slower for large apps
+  - Safe because it catches all changes
+
+  OnPush Strategy:
+  - Angular only checks component when necessary (Input changes or Observable emits)
+  - Much faster for large component trees
+  - We must use Observables/Immutable objects properly
+
+  In our HR Dashboard project, we switched most list components to OnPush. The dashboard with 100+ employees load was 60% faster!
+
+
+* Question 35
+  What is ViewChild and ContentChild?
+* Answer->
+  ViewChild - Access a child component or HTML element from parent component's TypeScript.
+
+  Example: Access a child form component from parent:
+  @ViewChild(EmployeeFormComponent) empForm: EmployeeFormComponent;
+
+  ngAfterViewInit() {
+    this.empForm.resetForm(); // Call child method from parent
+  }
+
+  ContentChild - Access content that is projected using ng-content (content projection).
+
+  Use Case from project: We had a reusable DataTableComponent. Parent could pass filters as ng-content. ContentChild was used to access and configure those filters from inside the DataTable component.
+
+
+* Question 36
+  What is ng-content? What is Content Projection?
+* Answer->
+  Content Projection means passing HTML content from parent into a child component's template.
+
+  ng-content is the placeholder in child component where parent's content will appear.
+
+  Example:
+  Child Component (card.component.html):
+  <div class="card">
+    <ng-content></ng-content>  ← Parent content goes here
+  </div>
+
+  Parent uses it:
+  <app-card>
+    <h2>Employee Details</h2>
+    <p>John Doe - IT Department</p>
+  </app-card>
+
+  This creates reusable wrapper components. In our project, we made a reusable Modal, Card, and Panel component using ng-content.
+
+
+* Question 37
+  What are Angular Pipes? How to create a custom pipe?
+* Answer->
+  Pipes are used to transform data in HTML templates.
+
+  Built-in Pipes:
+  - {{ salary | currency:'INR' }} → ₹50,000
+  - {{ joinDate | date:'dd/MM/yyyy' }} → 15/03/2022
+  - {{ name | uppercase }} → JOHN DOE
+  - {{ description | slice:0:100 }} → First 100 chars
+
+  Custom Pipe Example from our project:
+  We needed to show "Active" or "Inactive" based on a boolean value.
+
+  @Pipe({ name: 'employeeStatus' })
+  export class EmployeeStatusPipe implements PipeTransform {
+    transform(isActive: boolean): string {
+      return isActive ? 'Active' : 'Inactive';
+    }
+  }
+
+  Usage in HTML: {{ employee.isActive | employeeStatus }}
+
+
+* Question 38
+  What is the difference between pure and impure pipes?
+* Answer->
+  Pure Pipe (default): Angular runs the pipe only when input value changes. Fast and efficient.
+
+  Impure Pipe: Angular runs the pipe on every change detection cycle — even if input didn't change. Can be slow.
+
+  To make impure: @Pipe({ name: 'myPipe', pure: false })
+
+  When to use impure pipe?
+  - When your pipe depends on something outside the input (like internal state or array mutations)
+
+  Example: If you have a filter pipe that filters an array, and the array is mutated (items added/removed), you need impure pipe because Angular won't detect array mutation.
+
+  In our project, we mostly used pure pipes for performance.
+
+
+* Question 39
+  What is HttpInterceptor in Angular?
+* Answer->
+  HttpInterceptor is like a middleware for HTTP requests. It runs before every request goes out and after every response comes in.
+
+  Common uses:
+  1. Add Authorization token to every request
+  2. Show loading spinner for every API call
+  3. Handle errors globally (401 unauthorized, 500 server error)
+  4. Log all API calls
+
+  Example from our enterprise project:
+  We created AuthInterceptor that adds JWT token to every request:
+
+  intercept(req: HttpRequest<any>, next: HttpHandler) {
+    const token = this.authService.getToken();
+    const authReq = req.clone({
+      headers: req.headers.set('Authorization', 'Bearer ' + token)
+    });
+    return next.handle(authReq);
+  }
+
+  Without interceptor, we would have to add the token manually in every API call!
+
+
+* Question 40
+  What is JWT token? How do you handle it in Angular?
+* Answer->
+  JWT (JSON Web Token) is a token given by the server after successful login. We send this token with every API request to prove we are authenticated.
+
+  Flow in our project:
+  1. User logs in with username/password
+  2. ASP.NET Core Web API validates and returns JWT token
+  3. Angular stores the token in localStorage or sessionStorage
+  4. HttpInterceptor adds the token to every outgoing request
+  5. If token expires, user is redirected to login page
+
+  Storage: We stored token in localStorage for persistent login.
+  Security: We also stored token expiry time and checked it before each API call using Route Guard.
+
+
+---------------------------------------
+SECTION 7: STATE MANAGEMENT
+---------------------------------------
+
+* Question 41
+  How do you share data between components in Angular?
+* Answer->
+  Different ways to share data:
+
+  1. Parent to Child: Use @Input() decorator
+     Parent passes data: <app-child [employeeData]="employee">
+     Child receives: @Input() employeeData: Employee;
+
+  2. Child to Parent: Use @Output() and EventEmitter
+     Child emits: @Output() saved = new EventEmitter();
+     this.saved.emit(formData);
+     Parent listens: <app-child (saved)="onSaved($event)">
+
+  3. Between unrelated components: Use a Shared Service with BehaviorSubject
+     This is what we used most in our enterprise project.
+
+  4. NgRx Store (for large apps): Centralized state management.
+
+
+* Question 42
+  What is @Input and @Output?
+* Answer->
+  @Input() - Allows parent component to pass data TO child component.
+  @Output() - Allows child component to send data/events BACK to parent.
+
+  Real Example from our project:
+  We had EmployeeFormComponent inside EmployeePageComponent.
+
+  Parent (EmployeePageComponent):
+  <app-employee-form 
+    [employee]="selectedEmployee" 
+    (formSaved)="onFormSaved($event)">
+  </app-employee-form>
+
+  Child (EmployeeFormComponent):
+  @Input() employee: Employee;
+  @Output() formSaved = new EventEmitter<Employee>();
+
+  saveForm() {
+    this.formSaved.emit(this.formData);
+  }
+
+  This way, parent passes employee data to form, and form sends back saved data to parent.
+
+
+* Question 43
+  What is NgRx? Why do we use it?
+* Answer->
+  NgRx is a state management library for Angular. It follows Redux pattern.
+
+  It keeps all application data in one central place called "Store". Any component can read from store or update it.
+
+  Why use it?
+  - When many components need same data
+  - When data changes in one place should update multiple components
+  - Easier to debug (all state changes are tracked)
+
+  Main parts:
+  - Store: Central data storage
+  - Action: Describes what happened (e.g., "LOAD_EMPLOYEES")
+  - Reducer: Pure function that changes state based on action
+  - Effect: Handles side effects like API calls
+  - Selector: Read specific data from store
+
+  In our enterprise app with complex dashboards, NgRx helped us manage employee data, notifications, and user settings across 30+ components cleanly.
+
+
+---------------------------------------
+SECTION 8: PERFORMANCE OPTIMIZATION
+---------------------------------------
+
+* Question 44
+  How do you optimize Angular application performance?
+* Answer->
+  Here are the techniques we used in our enterprise project:
+
+  1. Lazy Loading - Load modules only when needed. Reduced initial bundle size by 50%.
+
+  2. OnPush Change Detection - Reduced unnecessary re-renders.
+
+  3. TrackBy in *ngFor - Helps Angular identify which items changed in a list.
+     <tr *ngFor="let emp of employees; trackBy: trackByEmployeeId">
+     trackByEmployeeId(index, emp) { return emp.id; }
+
+  4. Pure Pipes instead of methods in template - Methods in template run on every change detection.
+
+  5. Debounce on search inputs - Reduce API calls.
+
+  6. Virtual Scrolling (CDK) - For large lists, only render visible items.
+
+  7. Ahead-of-Time (AOT) compilation - Default in Angular production build.
+
+  8. Tree Shaking - Remove unused code from final bundle.
+
+  9. Image lazy loading and compression.
+
+
+* Question 45
+  What is TrackBy in *ngFor?
+* Answer->
+  When using *ngFor, if the list changes, Angular by default removes all elements and recreates them — even if only one item changed. This is slow for big lists.
+
+  TrackBy tells Angular how to identify each item. So Angular only updates the items that actually changed.
+
+  Example:
+  <tr *ngFor="let emp of employees; trackBy: trackById">
+
+  In TypeScript:
+  trackById(index: number, employee: Employee): number {
+    return employee.id; // Use unique ID to track each item
+  }
+
+  In our employee list with 500+ records, adding trackBy reduced the DOM re-rendering time significantly.
+
+
+* Question 46
+  What is AOT compilation in Angular?
+* Answer->
+  AOT (Ahead of Time) compilation means Angular compiles the HTML templates and TypeScript code during BUILD time — not in the browser.
+
+  JIT (Just in Time) - Old way. Compile happens in browser. Slower initial load.
+  AOT - Compile happens during build. Faster load, smaller bundle, errors caught early.
+
+  Benefits of AOT:
+  - Faster browser rendering (no compile in browser)
+  - Smaller download size (compiler not included in bundle)
+  - Catches template errors at build time
+  - More secure (no template evaluation in browser)
+
+  In production, we always use: ng build --configuration production
+  This automatically enables AOT, minification, and tree shaking.
+
+
+* Question 47
+  What is Virtual Scrolling in Angular?
+* Answer->
+  Virtual Scrolling renders only the items visible on screen, not the whole list.
+
+  Example: If you have 10,000 employees, instead of creating 10,000 HTML rows, Virtual Scrolling only creates ~20 rows that are visible. As user scrolls, it replaces items.
+
+  We use Angular CDK's ScrollingModule:
+  <cdk-virtual-scroll-viewport itemSize="50" style="height:400px">
+    <div *cdkVirtualFor="let emp of employees">{{emp.name}}</div>
+  </cdk-virtual-scroll-viewport>
+
+  In our Audit Log page with 10,000+ records, virtual scrolling made the page load instantly instead of freezing.
+
+
+---------------------------------------
+SECTION 9: SECURITY
+---------------------------------------
+
+* Question 48
+  What is XSS and how does Angular prevent it?
+* Answer->
+  XSS (Cross-Site Scripting) is a security attack where attacker injects malicious JavaScript code into your website.
+
+  Angular automatically protects against XSS by sanitizing all values before putting them in the DOM.
+
+  When you use {{ }} interpolation, Angular treats the value as text — not HTML. So even if data contains <script>alert('hack')</script>, it shows as plain text, not execute.
+
+  If you MUST render HTML, use DomSanitizer service:
+  this.sanitizer.bypassSecurityTrustHtml(htmlContent);
+
+  But use this very carefully and only when necessary. In our project, we only used it for rich text editor content where HTML was intentional.
+
+
+* Question 49
+  What is CSRF? How to prevent it in Angular?
+* Answer->
+  CSRF (Cross-Site Request Forgery) is an attack where a malicious website makes requests to your API on behalf of your logged-in user.
+
+  Prevention:
+  Angular's HttpClient automatically reads the XSRF-TOKEN cookie (set by server) and sends it as X-XSRF-TOKEN header in every request.
+
+  In our ASP.NET Core backend, we enabled Antiforgery tokens. Angular sends the token automatically, and server validates it. If token doesn't match, request is rejected.
+
+  Combined with CORS policy on our ASP.NET Core API, this gives good protection.
+
+
+---------------------------------------
+SECTION 10: TESTING
+---------------------------------------
+
+* Question 50
+  What types of testing do you do in Angular?
+* Answer->
+  1. Unit Testing - Test individual components and services in isolation.
+     Tool: Jasmine (test framework) + Karma (test runner)
+     
+  2. Integration Testing - Test how components work together.
+  
+  3. End-to-End (E2E) Testing - Test full user flows in browser.
+     Tool: Cypress or Protractor
+
+  In our project, we focused mainly on unit testing for services and critical components.
+  
+  Example unit test for EmployeeService:
+  it('should return employee list', () => {
+    service.getEmployees().subscribe(employees => {
+      expect(employees.length).toBe(5);
+    });
+    const req = httpMock.expectOne('/api/employees');
+    req.flush(mockEmployees);
+  });
+
+
+* Question 51
+  What is TestBed in Angular testing?
+* Answer->
+  TestBed is the main Angular testing utility. It creates a test environment (like a mini Angular module) for testing components and services.
+
+  Example:
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      declarations: [EmployeeListComponent],
+      providers: [
+        { provide: EmployeeService, useValue: mockEmployeeService }
+      ]
+    }).compileComponents();
+  });
+
+  We provide mock services instead of real services so tests don't make actual API calls. This makes tests fast and reliable.
+
+
+---------------------------------------
+SECTION 11: ANGULAR + .NET INTEGRATION
+---------------------------------------
+
+* Question 52
+  How do you connect Angular with ASP.NET Core Web API?
+* Answer->
+  Step 1: Create ASP.NET Core Web API with controllers and endpoints.
+
+  Step 2: Configure CORS in Web API to allow Angular's origin:
+  builder.Services.AddCors(options => {
+    options.AddPolicy("AllowAngular", policy => {
+      policy.WithOrigins("http://localhost:4200").AllowAnyMethod().AllowAnyHeader();
+    });
+  });
+
+  Step 3: In Angular, use HttpClient to call the API:
+  this.http.get<Employee[]>('https://localhost:5001/api/employees')
+
+  Step 4: Create interfaces in Angular matching C# models.
+
+  Step 5: Handle authentication with JWT tokens.
+
+  In our project, Angular frontend runs on port 4200 and ASP.NET Core API runs on port 5001. CORS policy allows this communication.
+
+
+* Question 53
+  How do you handle environment-specific API URLs in Angular?
+* Answer->
+  Angular has environment files for different environments:
+  - src/environments/environment.ts (development)
+  - src/environments/environment.prod.ts (production)
+
+  environment.ts:
+  export const environment = {
+    production: false,
+    apiUrl: 'https://localhost:5001/api'
+  };
+
+  environment.prod.ts:
+  export const environment = {
+    production: true,
+    apiUrl: 'https://api.ourcompany.com/api'
+  };
+
+  In services, we use:
+  const url = `${environment.apiUrl}/employees`;
+
+  For Azure deployment, we configured the production API URL to point to our Azure App Service. This way same Angular code works in dev and production without code changes.
+
+
+* Question 54
+  How do you deploy Angular app to Azure?
+* Answer->
+  We have two common ways:
+
+  Method 1: Azure Static Web Apps (best for Angular)
+  1. Run: ng build --configuration production
+  2. Upload dist folder to Azure Static Web App
+  3. Configure routes for Angular routing (SPA redirect)
+  4. Set environment variables for API URL
+
+  Method 2: Azure App Service
+  1. Build Angular app
+  2. Deploy to Azure App Service as a Node.js or static file app
+
+  In our project, we used Azure DevOps CI/CD pipeline:
+  1. Push code to Git
+  2. Pipeline automatically runs: ng build --configuration production
+  3. Deploy to Azure Static Web App
+  4. API (ASP.NET Core) deploys to separate Azure App Service
+
+  The Angular app calls the Azure App Service API URL configured in environment.prod.ts.
+
+
+---------------------------------------
+SECTION 12: ANGULAR MATERIAL & UI
+---------------------------------------
+
+* Question 55
+  What is Angular Material?
+* Answer->
+  Angular Material is a UI component library by Google. It gives ready-made, professional-looking UI components.
+
+  Components we commonly used in our project:
+  - MatTable - For displaying employee lists with sorting and pagination
+  - MatDialog - For popup modals (like add/edit employee form)
+  - MatSnackBar - For showing success/error notifications
+  - MatDatepicker - For date selection
+  - MatPaginator - For table pagination
+  - MatSort - For table column sorting
+  - MatFormField, MatInput - For form fields
+  - MatSidenav - For side navigation menu
+
+  Angular Material follows Google's Material Design guidelines so the UI looks modern and consistent.
+
+
+* Question 56
+  How do you implement pagination in Angular Material table?
+* Answer->
+  We combine MatTable with MatPaginator and MatSort.
+
+  In HTML:
+  <mat-table [dataSource]="dataSource">
+    <ng-container matColumnDef="name">
+      <mat-header-cell *matHeaderCellDef mat-sort-header>Name</mat-header-cell>
+      <mat-cell *matCellDef="let emp">{{emp.name}}</mat-cell>
+    </ng-container>
+    <mat-paginator [pageSize]="10" [pageSizeOptions]="[5,10,25]"></mat-paginator>
+  </mat-table>
+
+  In TypeScript:
+  dataSource = new MatTableDataSource<Employee>();
+  @ViewChild(MatPaginator) paginator: MatPaginator;
+
+  ngAfterViewInit() {
+    this.dataSource.paginator = this.paginator;
+  }
+
+  In our HR portal, employee list had 500+ records. Server-side pagination with MatPaginator + API call for each page made it fast.
+
+
+---------------------------------------
+SECTION 13: ERROR HANDLING
+---------------------------------------
+
+* Question 57
+  How do you handle HTTP errors in Angular?
+* Answer->
+  Best practice is to handle errors globally using HttpInterceptor.
+
+  In ErrorInterceptor:
+  intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
+    return next.handle(req).pipe(
+      catchError((error: HttpErrorResponse) => {
+        if (error.status === 401) {
+          // Token expired - redirect to login
+          this.router.navigate(['/login']);
+        } else if (error.status === 403) {
+          // No permission
+          this.notificationService.error('You do not have permission');
+        } else if (error.status === 500) {
+          // Server error
+          this.notificationService.error('Server error. Please try again.');
+        }
+        return throwError(() => error);
+      })
+    );
+  }
+
+  In our project, this interceptor handled all error cases. Each component didn't need its own error handling for common errors.
+
+
+* Question 58
+  What is the catchError operator in RxJS?
+* Answer->
+  catchError is an RxJS operator that catches errors in an Observable and either handles them or re-throws.
+
+  Example in service:
+  getEmployees(): Observable<Employee[]> {
+    return this.http.get<Employee[]>('/api/employees').pipe(
+      catchError(error => {
+        console.error('Error loading employees:', error);
+        this.notificationService.showError('Failed to load employees');
+        return of([]); // Return empty array so app doesn't crash
+      })
+    );
+  }
+
+  return of([]) returns an empty array Observable — component still works, just shows empty list.
+  We can also re-throw: return throwError(() => error);
+
+
+---------------------------------------
+SECTION 14: ANGULAR 14+ FEATURES
+---------------------------------------
+
+* Question 59
+  What are Standalone Components in Angular?
+* Answer->
+  In Angular 14+, we can create components without adding them to a module. They are self-contained.
+
+  @Component({
+    selector: 'app-employee',
+    standalone: true,
+    imports: [CommonModule, ReactiveFormsModule],
+    template: `...`
+  })
+  export class EmployeeComponent { }
+
+  Benefits:
+  - No need for NgModule
+  - Simpler code
+  - Better tree shaking
+  - Easier to understand for new developers
+
+  In Angular 17+, standalone is the default. This is the direction Angular is moving.
+
+
+* Question 60
+  What are Angular Signals? (Angular 16+)
+* Answer->
+  Signals are a new reactive primitive in Angular 16+. They are a simpler alternative to RxJS for managing component state.
+
+  Example:
+  employeeCount = signal(0);
+  doubleCount = computed(() => this.employeeCount() * 2);
+
+  update: this.employeeCount.set(10);
+  or: this.employeeCount.update(count => count + 1);
+
+  Benefits over Observables:
+  - Simpler syntax (no .subscribe())
+  - Fine-grained change detection (only updates what changed)
+  - Works with OnPush automatically
+  - No unsubscription needed
+
+  In new Angular 17+ projects, we can mix Signals and Observables. Signals are great for local component state.
+
+
+* Question 61
+  What is the Angular CLI? Common commands?
+* Answer->
+  Angular CLI (Command Line Interface) is a tool to create and manage Angular projects.
+
+  Common commands we use daily:
+
+  ng new my-app               - Create new Angular project
+  ng serve                    - Run development server (localhost:4200)
+  ng build                    - Build for production
+  ng generate component emp   - Create new component (shortcut: ng g c emp)
+  ng generate service emp     - Create new service (ng g s emp)
+  ng generate module emp      - Create new module (ng g m emp)
+  ng generate guard auth       - Create route guard (ng g g auth)
+  ng test                     - Run unit tests
+  ng lint                     - Check code quality
+
+  In our project, we also used:
+  ng build --configuration production  - Production build with optimizations
+  ng generate pipe customPipe          - Create pipe
+
+
+---------------------------------------
+SECTION 15: MISCELLANEOUS & IMPORTANT TOPICS
+---------------------------------------
+
+* Question 62
+  What is the difference between ngIf and hidden?
+* Answer->
+  *ngIf="condition" - Completely removes element from DOM when false. Destroys component lifecycle.
+  [hidden]="condition" - Element stays in DOM but is hidden (display:none). Component lifecycle continues.
+
+  When to use which:
+  - Use *ngIf when element is not needed at all (saves memory, better performance)
+  - Use [hidden] when you need to show/hide quickly and the component should stay alive
+
+  Example in our project:
+  We used *ngIf for sections like "Admin Panel" that should not exist for non-admin users.
+  We used [hidden] for tab content where switching between tabs should be fast.
+
+
+* Question 63
+  What is ngClass and ngStyle?
+* Answer->
+  ngClass - Dynamically add or remove CSS classes based on conditions.
+  ngStyle - Dynamically apply inline CSS styles.
+
+  ngClass examples:
+  [ngClass]="'active'"                          - Always add 'active' class
+  [ngClass]="{'active': isActive}"              - Add 'active' if isActive is true
+  [ngClass]="{'active': isActive, 'bold': isBold}" - Multiple classes
+
+  ngStyle example:
+  [ngStyle]="{'color': employee.isActive ? 'green' : 'red'}"
+
+  In our employee table, we used ngClass to highlight active/inactive rows with different colors.
+
+
+* Question 64
+  What is ng-template?
+* Answer->
+  ng-template defines an HTML template that is NOT rendered by default. You control when it renders.
+
+  Used with:
+  - *ngIf else
+  - *ngFor
+  - ngTemplateOutlet (render template manually)
+  - Angular Material (custom templates)
+
+  Example:
+  <div *ngIf="isLoading; else contentTemplate">
+    <mat-spinner></mat-spinner>
+  </div>
+  <ng-template #contentTemplate>
+    <app-employee-list></app-employee-list>
+  </ng-template>
+
+  Shows spinner while loading, shows employee list when done. ng-template for the content is not rendered until isLoading is false.
+
+
+* Question 65
+  What is ng-container?
+* Answer->
+  ng-container is a grouping element that does NOT add any extra HTML to the DOM.
+
+  Use when you need to apply a structural directive but don't want to add a div or span.
+
+  Without ng-container (adds extra div):
+  <div *ngIf="hasPermission">
+    <app-employee-list></app-employee-list>
+  </div>
+
+  With ng-container (no extra element in DOM):
+  <ng-container *ngIf="hasPermission">
+    <app-employee-list></app-employee-list>
+  </ng-container>
+
+  Also useful when you need multiple structural directives on same element:
+  <ng-container *ngFor="let emp of employees">
+    <tr *ngIf="emp.isActive">...</tr>
+  </ng-container>
+  (You can't use *ngFor and *ngIf on same element)
+
+
+* Question 66
+  What is the difference between declarations, imports, providers in NgModule?
+* Answer->
+  declarations - Components, Directives, Pipes that belong to THIS module.
+  imports - Other modules whose features you want to use in this module.
+  providers - Services that are available in this module.
+  exports - Components/Directives/Pipes that other modules can use from this module.
+
+  Example:
+  @NgModule({
+    declarations: [EmployeeListComponent, EmployeeFormComponent],
+    imports: [CommonModule, ReactiveFormsModule, HttpClientModule, RouterModule],
+    providers: [EmployeeService],
+    exports: [EmployeeListComponent]
+  })
+  export class EmployeeModule { }
+
+
+* Question 67
+  How do you implement authentication in Angular?
+* Answer->
+  Our Authentication flow in enterprise project:
+
+  1. Login Component: User enters credentials
+  2. Call ASP.NET Core Web API login endpoint
+  3. API returns JWT token
+  4. Store token in localStorage/sessionStorage
+  5. HttpInterceptor adds token to every request
+  6. AuthGuard protects routes — checks if token exists and not expired
+  7. On logout — clear token and redirect to login
+
+  AuthService had methods:
+  - login(credentials) - Call API, store token
+  - logout() - Clear token, navigate to login
+  - isAuthenticated() - Check if token is valid
+  - getToken() - Return stored token
+  - getUserRole() - Decode JWT to get user role
+
+
+* Question 68
+  What is role-based authorization in Angular?
+* Answer->
+  Role-based authorization means showing/hiding features based on user's role (Admin, Manager, Employee).
+
+  In our project:
+  1. JWT token contained user's role (decoded from token)
+  2. AuthGuard checked role for specific routes
+  3. *ngIf in templates checked role for UI elements
+
+  Example:
+  <button *ngIf="currentUser.role === 'Admin'" (click)="deleteEmployee()">Delete</button>
+
+  Route protection:
+  canActivate() {
+    if (this.authService.getUserRole() === 'Admin') return true;
+    return false; // or redirect to 'not-authorized' page
+  }
+
+  Note: Always validate permissions on the server side too. Frontend checks are for UX only.
+
+
+* Question 69
+  What is the difference between localStorage and sessionStorage? Which is better for storing token?
+* Answer->
+  localStorage - Persists even after browser is closed. Data stays until manually cleared.
+  sessionStorage - Cleared when browser tab is closed.
+
+  For JWT token:
+  - If you want "Remember me" (stay logged in) → localStorage
+  - If you want session to end when browser closes → sessionStorage
+
+  In our project, we used sessionStorage for security. When user closes browser, they need to login again.
+
+  Security note: Both are accessible via JavaScript. For highly sensitive apps, use HttpOnly cookies instead (not accessible by JavaScript — safer against XSS).
+
+
+* Question 70
+  How do you implement a search with debounce in Angular?
+* Answer->
+  Debounce means "wait until user stops typing before making API call". This reduces unnecessary API calls.
+
+  Example from our employee search:
+
+  In TypeScript:
+  searchControl = new FormControl('');
+
+  ngOnInit() {
+    this.searchControl.valueChanges.pipe(
+      debounceTime(300),        // Wait 300ms after user stops typing
+      distinctUntilChanged(),   // Don't call if same value as before
+      switchMap(searchText => this.employeeService.search(searchText))
+    ).subscribe(results => {
+      this.employees = results;
+    });
+  }
+
+  In HTML:
+  <input [formControl]="searchControl" placeholder="Search employees...">
+
+  Without debounce: User types "Rahul" (5 letters) = 5 API calls
+  With debounce: User types "Rahul" = 1 API call (after they stop typing)
+
+
+* Question 71
+  What is the difference between map and switchMap?
+* Answer->
+  map: Simple transformation. Transform each emitted value.
+  Example: Convert array to different format.
+
+  switchMap: When each value creates a new Observable. Cancels the previous inner Observable when a new value comes.
+
+  Example difference:
+  searchText.pipe(
+    map(text => text.toUpperCase())  // Just transforms value, no API call
+  )
+
+  searchText.pipe(
+    switchMap(text => this.http.get('/api/search?q=' + text))  // Creates new API call Observable
+  )
+
+  switchMap is perfect for search because if user types fast, it cancels old API requests and only keeps the latest one.
+
+
+* Question 72
+  What are decorators in Angular?
+* Answer->
+  Decorators are special annotations (starting with @) that add metadata to classes, methods, properties.
+
+  Common Angular Decorators:
+  @Component - Marks class as a component
+  @NgModule - Marks class as a module
+  @Injectable - Marks class as a service (can be injected)
+  @Input() - Marks property to receive data from parent
+  @Output() - Marks property to emit events to parent
+  @ViewChild() - Access child component/element
+  @HostListener() - Listen to DOM events on host element
+  @Pipe - Marks class as a pipe
+
+  Example:
+  @Component({
+    selector: 'app-employee',
+    templateUrl: './employee.component.html',
+    styleUrls: ['./employee.component.css']
+  })
+  export class EmployeeComponent {
+    @Input() employeeId: number;
+    @Output() employeeUpdated = new EventEmitter<Employee>();
+  }
+
+
+* Question 73
+  What is the HostListener decorator?
+* Answer->
+  @HostListener listens to events on the host element (the element of the current component/directive).
+
+  Example:
+  @HostListener('click', ['$event'])
+  onClick(event: Event) {
+    console.log('Component was clicked!', event);
+  }
+
+  @HostListener('window:resize', ['$event'])
+  onWindowResize(event: Event) {
+    this.windowWidth = window.innerWidth;
+  }
+
+  Real use case from our project:
+  We created a custom directive that highlights a table row on hover using HostListener:
+
+  @HostListener('mouseenter') onMouseEnter() {
+    this.el.nativeElement.style.backgroundColor = '#f5f5f5';
+  }
+  @HostListener('mouseleave') onMouseLeave() {
+    this.el.nativeElement.style.backgroundColor = '';
+  }
+
+
+* Question 74
+  What is a custom directive? How to create one?
+* Answer->
+  Custom Directive lets you add custom behavior to HTML elements.
+
+  Types:
+  - Attribute Directive (changes appearance/behavior)
+  - Structural Directive (changes DOM structure)
+
+  Example: Custom Attribute Directive to highlight element:
+
+  @Directive({ selector: '[appHighlight]' })
+  export class HighlightDirective {
+    constructor(private el: ElementRef) {}
+
+    @HostListener('mouseenter')
+    onMouseEnter() {
+      this.el.nativeElement.style.backgroundColor = 'yellow';
+    }
+
+    @HostListener('mouseleave')
+    onMouseLeave() {
+      this.el.nativeElement.style.backgroundColor = '';
+    }
+  }
+
+  Usage: <tr appHighlight *ngFor="let emp of employees">
+
+  In our project, we used custom directives for:
+  - Auto-focus on form fields
+  - Permission-based show/hide (better than *ngIf in templates)
+  - Input masking for phone numbers
+
+
+* Question 75
+  What is ElementRef and Renderer2?
+* Answer->
+  ElementRef - Direct reference to the DOM element. Use to access native element.
+  Renderer2 - Angular's safe way to manipulate DOM. Preferred over ElementRef for security.
+
+  Why Renderer2 over ElementRef?
+  ElementRef gives direct DOM access which can be unsafe (XSS risk).
+  Renderer2 works in all environments (Browser, Server-Side Rendering, Web Workers).
+
+  Example with Renderer2:
+  constructor(private el: ElementRef, private renderer: Renderer2) {}
+
+  // Instead of: this.el.nativeElement.style.color = 'red';
+  // Use:
+  this.renderer.setStyle(this.el.nativeElement, 'color', 'red');
+  this.renderer.addClass(this.el.nativeElement, 'active');
+  this.renderer.setAttribute(this.el.nativeElement, 'aria-label', 'Employee');
+
+
+* Question 76
+  What is the difference between ngFor and ngForOf?
+* Answer->
+  They are actually the same thing! ngFor is the shorthand syntax.
+
+  *ngFor is microsyntax that Angular expands to [ngForOf].
+
+  *ngFor="let emp of employees" 
+  is internally expanded to:
+  [ngForOf]="employees"
+
+  You rarely use ngForOf directly. Always use *ngFor shorthand.
+
+  What you can use with *ngFor:
+  *ngFor="let emp of employees; let i = index; let isFirst = first; let isLast = last; trackBy: trackById"
+
+  - index: current item position (0, 1, 2...)
+  - first: true if first item
+  - last: true if last item
+
+
+* Question 77
+  How do you handle form validation errors in Angular?
+* Answer->
+  Two ways to check errors:
+
+  1. Check specific error:
+  employeeForm.get('email').hasError('required')
+  employeeForm.get('email').hasError('email')
+
+  2. Check if field is invalid and touched:
+  employeeForm.get('email').invalid && employeeForm.get('email').touched
+
+  Example in HTML:
+  <mat-form-field>
+    <input matInput formControlName="email" placeholder="Email">
+    <mat-error *ngIf="employeeForm.get('email').hasError('required')">
+      Email is required
+    </mat-error>
+    <mat-error *ngIf="employeeForm.get('email').hasError('email')">
+      Please enter a valid email address
+    </mat-error>
+  </mat-form-field>
+
+  For custom validators:
+  <mat-error *ngIf="employeeForm.get('employeeId').hasError('alreadyExists')">
+    Employee ID already exists
+  </mat-error>
+
+
+* Question 78
+  What is FormArray in Angular?
+* Answer->
+  FormArray is a collection of FormControls or FormGroups in a dynamic list. Used when you have a dynamic number of form fields.
+
+  Example: Employee with multiple phone numbers (add/remove phone numbers dynamically)
+
+  this.employeeForm = this.fb.group({
+    name: ['', Validators.required],
+    phoneNumbers: this.fb.array([
+      this.fb.control('', Validators.required)
+    ])
+  });
+
+  get phones() { return this.employeeForm.get('phoneNumbers') as FormArray; }
+
+  addPhone() {
+    this.phones.push(this.fb.control('', Validators.required));
+  }
+
+  removePhone(index: number) {
+    this.phones.removeAt(index);
+  }
+
+  HTML:
+  <div formArrayName="phoneNumbers">
+    <div *ngFor="let phone of phones.controls; let i = index">
+      <input [formControlName]="i" placeholder="Phone {{i+1}}">
+      <button (click)="removePhone(i)">Remove</button>
+    </div>
+  </div>
+
+  Real use case in our project: Employee Skills section where user can add/remove skills dynamically.
+
+
+* Question 79
+  What is the difference between Reactive Forms and Template Driven Forms?
+* Answer->
+  Template Driven Forms:
+  - Logic written in HTML template using ngModel
+  - Two-way binding with [(ngModel)]
+  - Angular creates FormGroup automatically
+  - Good for simple forms
+  - Less code but less control
+  - Harder to unit test
+
+  Reactive Forms:
+  - Logic written in TypeScript
+  - FormGroup and FormControl created manually
+  - Full control over validation
+  - Easier to unit test
+  - Better for complex, dynamic forms
+  - More code but more flexible
+
+  In our enterprise projects with complex forms (20+ fields, dynamic validations), we always used Reactive Forms.
+
+  Template Driven is fine for simple contact forms or login forms.
+
+
+* Question 80
+  What is cross-field validation in Angular Reactive Forms?
+* Answer->
+  Cross-field validation means validating multiple fields together.
+  Example: "Confirm Password" must match "Password".
+
+  Custom cross-field validator:
+  passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
+    const password = control.get('password').value;
+    const confirmPassword = control.get('confirmPassword').value;
+    
+    if (password !== confirmPassword) {
+      return { passwordMismatch: true }; // Error
+    }
+    return null; // Valid
+  }
+
+  Apply at FormGroup level:
+  this.form = this.fb.group({
+    password: ['', Validators.required],
+    confirmPassword: ['', Validators.required]
+  }, { validators: this.passwordMatchValidator });
+
+  In HTML:
+  <div *ngIf="form.hasError('passwordMismatch')">
+    Passwords do not match!
+  </div>
+
+
+* Question 81
+  What is async validator in Angular?
+* Answer->
+  Async Validator checks validation by making an API call (asynchronous operation).
+  Example: Check if username/email already exists in database.
+
+  asyncEmailValidator(control: AbstractControl): Observable<ValidationErrors | null> {
+    return this.userService.checkEmailExists(control.value).pipe(
+      map(exists => exists ? { emailTaken: true } : null),
+      catchError(() => of(null))
+    );
+  }
+
+  Apply to form control:
+  email: ['', [Validators.required, Validators.email], [this.asyncEmailValidator.bind(this)]]
+
+  Note: Async validators are passed as 3rd argument to FormControl.
+
+  In HTML:
+  <mat-spinner *ngIf="emailField.pending"></mat-spinner>
+  <mat-error *ngIf="emailField.hasError('emailTaken')">Email already registered</mat-error>
+
+  .pending is true while async validation is running.
+
+
+* Question 82
+  What is the Router Link vs Router.navigate?
+* Answer->
+  RouterLink - Used in HTML template to navigate on click.
+  Router.navigate() - Used in TypeScript code to navigate programmatically.
+
+  RouterLink in HTML:
+  <a routerLink="/employees">Employees</a>
+  <a [routerLink]="['/employee', employee.id]">View</a>
+
+  Router.navigate() in TypeScript:
+  this.router.navigate(['/employees']);
+  this.router.navigate(['/employee', employee.id]);
+  this.router.navigate(['/employees'], { queryParams: { dept: 'IT' } });
+
+  When to use which?
+  - RouterLink: For navigation on button/link click in template
+  - Router.navigate(): After form submit, after API success, conditional navigation
+
+  In our project: After saving employee form, we used this.router.navigate(['/employees']) to go back to list.
+
+
+* Question 83
+  What is ActivatedRoute in Angular?
+* Answer->
+  ActivatedRoute gives you information about the currently active route — like URL parameters, query params, route data.
+
+  Example:
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit() {
+    // Get route parameter (static - one time)
+    const id = this.route.snapshot.paramMap.get('id');
+
+    // Get route parameter (reactive - updates if URL changes)
+    this.route.paramMap.subscribe(params => {
+      const id = params.get('id');
+      this.loadEmployee(id);
+    });
+
+    // Get query params
+    const dept = this.route.snapshot.queryParamMap.get('department');
+  }
+
+  In our project, we used ActivatedRoute in EmployeeDetailComponent to get the employee ID from URL and load that employee's data from API.
+
+
+* Question 84
+  What is the difference between snapshot and observable in ActivatedRoute?
+* Answer->
+  snapshot - Gives parameter value at the time component is created. Static, one time read.
+  Observable (paramMap) - Watches for changes. Updates when URL parameter changes.
+
+  When to use which?
+  - Snapshot: If component is always recreated when navigating to it (most cases)
+  - Observable: If you stay on same component but URL param changes
+    (Example: "Next Employee" button that changes ID in URL but keeps same component)
+
+  In our project, we mostly used snapshot since each employee detail page is a fresh component load.
+
+
+* Question 85
+  What is PreloadAllModules vs lazy loading?
+* Answer->
+  Lazy Loading: Module loads only when user navigates to that route. Good for large apps.
+
+  PreloadAllModules: Angular loads all lazy modules in the background after the initial page loads. So when user navigates, module is already loaded — no wait time.
+
+  Configuration:
+  RouterModule.forRoot(routes, {
+    preloadingStrategy: PreloadAllModules
+  })
+
+  Flow with PreloadAllModules:
+  1. User opens app → Only AppModule loads (fast initial load)
+  2. In background → Angular loads all other modules quietly
+  3. User navigates → Module already loaded, instant!
+
+  Best of both worlds! In our enterprise app with 8 feature modules, this gave fast initial load AND fast navigation.
+
+
+* Question 86
+  What is a resolver in Angular Routing?
+* Answer->
+  Resolver pre-fetches data BEFORE the route activates. So when component loads, data is already available.
+
+  Without Resolver: Component loads → API call starts → Loading spinner shows → Data appears
+  With Resolver: Data is fetched → Then component loads → No loading state needed
+
+  Example:
+  @Injectable({ providedIn: 'root' })
+  export class EmployeeResolver implements Resolve<Employee> {
+    constructor(private service: EmployeeService) {}
+
+    resolve(route: ActivatedRouteSnapshot): Observable<Employee> {
+      const id = route.paramMap.get('id');
+      return this.service.getEmployeeById(id);
+    }
+  }
+
+  Route configuration:
+  { path: 'employee/:id', component: EmployeeDetailComponent, resolve: { employee: EmployeeResolver } }
+
+  In component:
+  this.employee = this.route.snapshot.data['employee'];
+
+  In our project, we used resolvers for the Employee Detail page to avoid flickering UI.
+
+
+* Question 87
+  What is the difference between BehaviorSubject and Subject?
+* Answer->
+  Subject:
+  - No initial value
+  - New subscribers only get values emitted AFTER they subscribe
+  - Good for events (button clicks, notifications)
+
+  BehaviorSubject:
+  - Has initial value
+  - New subscribers immediately get the LATEST value
+  - Good for state (current user, settings)
+
+  Example:
+  Subject: notifications$ = new Subject<string>();
+  If you subscribe after a notification was sent, you miss it.
+
+  BehaviorSubject: currentUser$ = new BehaviorSubject<User>(null);
+  New component subscribes → immediately gets current user, even if login happened before.
+
+  In our project:
+  - Used BehaviorSubject for: currentUser, cartItems, appSettings
+  - Used Subject for: logout event, form reset event, notifications
+
+
+* Question 88
+  What are environment variables in Angular? How to use them?
+* Answer->
+  Already covered in Question 53. To add more detail:
+
+  Environment files are TypeScript files — not .env files like in Node.js.
+
+  You can add any configuration:
+  export const environment = {
+    production: false,
+    apiUrl: 'http://localhost:5001/api',
+    azureStorageUrl: 'https://devblob.blob.core.windows.net',
+    appInsightsKey: 'dev-key-here',
+    featureFlags: {
+      enableNewDashboard: true,
+      enableBulkUpload: false
+    }
+  };
+
+  Build commands:
+  ng build                          → uses environment.ts
+  ng build --configuration production → uses environment.prod.ts
+
+  In our Azure DevOps pipeline, we replace environment values during deployment using variable substitution. So API URL, keys etc. come from Azure pipeline variables, not hardcoded.
+
+
+* Question 89
+  What is Angular Universal (Server Side Rendering)?
+* Answer->
+  Angular Universal enables Server-Side Rendering (SSR) of Angular apps.
+
+  Normal Angular (CSR - Client Side Rendering):
+  Browser downloads JS → Browser renders HTML → User sees page
+  Problem: Slow first paint, bad for SEO
+
+  Angular Universal (SSR):
+  Server pre-renders HTML → Browser receives ready HTML → User sees page faster
+  Browser then loads Angular in background (hydration)
+
+  Benefits:
+  - Faster initial page load (user sees content sooner)
+  - Better SEO (search engines can read the HTML)
+  - Better social media sharing (Open Graph meta tags)
+
+  In our enterprise HR portal, we didn't need SSR (it's an internal app — no SEO needed). But for public-facing product websites, Angular Universal is important.
+
+
+* Question 90
+  How do you implement a loading spinner in Angular?
+* Answer->
+  Best approach: Use HttpInterceptor to show/hide spinner for all API calls automatically.
+
+  LoadingService:
+  @Injectable({ providedIn: 'root' })
+  export class LoadingService {
+    private loadingSubject = new BehaviorSubject<boolean>(false);
+    loading$ = this.loadingSubject.asObservable();
+
+    show() { this.loadingSubject.next(true); }
+    hide() { this.loadingSubject.next(false); }
+  }
+
+  In HttpInterceptor:
+  intercept(req, next) {
+    this.loadingService.show();
+    return next.handle(req).pipe(
+      finalize(() => this.loadingService.hide())
+    );
+  }
+
+  In AppComponent HTML:
+  <app-spinner *ngIf="loadingService.loading$ | async"></app-spinner>
+  <router-outlet></router-outlet>
+
+  This way, spinner automatically shows for every API call without any extra code in components!
+
+
+* Question 91
+  What is Content Security Policy (CSP) and how it relates to Angular?
+* Answer->
+  CSP is a browser security feature that controls what resources (scripts, styles) can be loaded on a page. It prevents XSS attacks.
+
+  In Angular, we configure CSP in the web server (IIS, Nginx, Azure App Service) response headers — not in Angular code.
+
+  Example CSP header:
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'
+
+  Angular uses inline styles (for component styling), so we need to allow 'unsafe-inline' for styles or use nonces.
+
+  In our enterprise project, our Azure App Service was configured with CSP headers as part of security policy. We had to whitelist our API URL in the CSP to allow Angular to call it.
+
+
+* Question 92
+  How do you implement infinite scroll in Angular?
+* Answer->
+  Infinite Scroll loads more data when user scrolls near the bottom.
+
+  Using ngx-infinite-scroll library:
+  npm install ngx-infinite-scroll
+
+  <div infiniteScroll
+       [infiniteScrollDistance]="2"
+       [infiniteScrollThrottle]="50"
+       (scrolled)="onScroll()">
+    <app-employee-card *ngFor="let emp of employees" [employee]="emp">
+    </app-employee-card>
+  </div>
+
+  In TypeScript:
+  page = 1;
+  onScroll() {
+    this.page++;
+    this.loadEmployees(this.page); // Load next page from API
+  }
+
+  loadEmployees(page: number) {
+    this.service.getEmployees(page).subscribe(data => {
+      this.employees = [...this.employees, ...data]; // Add to existing list
+    });
+  }
+
+  In our employee directory, we used infinite scroll instead of pagination for better mobile experience.
+
+
+* Question 93
+  What is the difference between concat and merge in RxJS?
+* Answer->
+  concat: Runs Observables one after another (sequentially). Second starts only after first completes.
+  merge: Runs Observables at the same time (parallel). Combines all values as they come.
+
+  concat Example:
+  concat(saveEmployee(), sendEmailNotification()).subscribe()
+  First saves employee, then sends email. Sequential.
+
+  merge Example:
+  merge(timer1$, timer2$, userEvents$).subscribe()
+  All three run simultaneously.
+
+  Real use case:
+  - concat: Upload file, then save record — order matters
+  - merge: Listen to multiple event sources simultaneously
+
+  In our notification system, we used merge to combine multiple event streams (API updates, WebSocket messages).
+
+
+* Question 94
+  How do you prevent memory leaks in Angular?
+* Answer->
+  Memory leaks happen when Observables are not unsubscribed when component is destroyed.
+
+  Methods to prevent:
+
+  1. takeUntil pattern (most common in enterprise):
+  private destroy$ = new Subject<void>();
+
+  ngOnInit() {
+    this.service.getData().pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(data => this.data = data);
+  }
+
+  ngOnDestroy() {
+    this.destroy$.next();
+    this.destroy$.complete();
+  }
+
+  2. async pipe - Auto-unsubscribes. Best when possible.
+
+  3. Store subscription and unsubscribe manually:
+  private sub: Subscription;
+  ngOnInit() { this.sub = this.obs.subscribe(); }
+  ngOnDestroy() { this.sub.unsubscribe(); }
+
+  In our enterprise app with complex navigation, takeUntil pattern in all components prevented memory leaks and kept app performance stable over long sessions.
+
+
+* Question 95
+  What is the difference between ngOnChanges and ngDoCheck?
+* Answer->
+  ngOnChanges: Angular automatically calls this when @Input() property value changes.
+  Gives previous and current values.
+  Only detects reference changes (not mutations inside objects/arrays).
+
+  ngDoCheck: Called on every change detection cycle. For detecting changes Angular misses.
+  Use carefully — runs very frequently.
+
+  Example:
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['employee']) {
+      console.log('Previous:', changes['employee'].previousValue);
+      console.log('Current:', changes['employee'].currentValue);
+    }
+  }
+
+  ngDoCheck() {
+    // Check for deep mutations (expensive!)
+    if (this.employees.length !== this.previousLength) {
+      this.previousLength = this.employees.length;
+      // do something
+    }
+  }
+
+  In our project, we used ngOnChanges to reload data when parent passed new employeeId to the child component.
+
+
+* Question 96
+  What is Angular CDK?
+* Answer->
+  CDK (Component Development Kit) is a set of utilities to build custom Angular components.
+  It's the foundation Angular Material is built on.
+
+  Common CDK features:
+
+  1. Virtual Scrolling - Render large lists efficiently (cdkVirtualFor)
+  2. Drag and Drop - Drag items between lists (cdkDrag, cdkDropList)
+  3. Overlay - Create positioned overlays (tooltips, dropdowns)
+  4. Portal - Dynamically render components at different DOM locations
+  5. Accessibility - Focus management, keyboard navigation
+  6. Layout - BreakpointObserver for responsive design
+
+  Example from our project:
+  We used CDK Drag and Drop for a Kanban board feature in our project management module:
+  <div cdkDropList (cdkDropListDropped)="drop($event)">
+    <div cdkDrag *ngFor="let task of tasks">{{task.title}}</div>
+  </div>
+
+
+* Question 97
+  How do you make a reusable table component in Angular?
+* Answer->
+  Reusable component uses generics and @Input to accept any type of data.
+
+  ReusableTableComponent:
+  @Component({
+    selector: 'app-data-table',
+    template: `
+      <mat-table [dataSource]="dataSource">
+        <ng-container *ngFor="let col of columns" [matColumnDef]="col.key">
+          <mat-header-cell *matHeaderCellDef>{{col.label}}</mat-header-cell>
+          <mat-cell *matCellDef="let row">{{row[col.key]}}</mat-cell>
+        </ng-container>
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+      </mat-table>
+      <mat-paginator [pageSize]="pageSize"></mat-paginator>
+    `
+  })
+  export class DataTableComponent {
+    @Input() data: any[] = [];
+    @Input() columns: { key: string; label: string }[] = [];
+    @Input() pageSize = 10;
+  }
+
+  Usage for Employees:
+  <app-data-table [data]="employees" [columns]="empColumns"></app-data-table>
+
+  empColumns = [
+    { key: 'name', label: 'Name' },
+    { key: 'email', label: 'Email' },
+    { key: 'department', label: 'Department' }
+  ];
+
+  In our project, this single DataTable component is used in 15+ pages!
+
+
+* Question 98
+  What is the difference between mergeMap and concatMap?
+* Answer->
+  mergeMap: Runs all inner Observables in parallel. Does not wait for previous to complete.
+  concatMap: Runs inner Observables one by one. Waits for previous to complete.
+
+  concatMap Example:
+  If you need to process 5 employees one by one (order matters):
+  employeeIds$.pipe(
+    concatMap(id => this.service.processEmployee(id))
+  ).subscribe();
+  Process emp1, wait, then emp2, wait, then emp3...
+
+  mergeMap Example:
+  Send email to 100 employees at same time (order doesn't matter):
+  employeeIds$.pipe(
+    mergeMap(id => this.service.sendEmail(id))
+  ).subscribe();
+  All 100 emails send simultaneously.
+
+  In our bulk salary processing feature, we used concatMap to ensure each salary record was processed sequentially to avoid database conflicts.
+
+
+* Question 99
+  What are some best practices you follow in Angular projects?
+* Answer->
+  From my experience in enterprise projects, here are best practices I follow:
+
+  1. Feature Modules + Lazy Loading - Organize code by feature, load on demand.
+
+  2. Smart vs Dumb components - Smart components manage data. Dumb components just display.
+
+  3. Always unsubscribe Observables - Use takeUntil or async pipe.
+
+  4. Use HttpInterceptor for common concerns - Auth token, loading, error handling.
+
+  5. Use environment files for configuration - Never hardcode API URLs.
+
+  6. OnPush Change Detection for performance-critical components.
+
+  7. TrackBy in *ngFor for lists.
+
+  8. Consistent folder structure:
+     src/app/
+     ├── core/        (singletons, guards, interceptors)
+     ├── shared/      (reusable components, pipes, directives)
+     ├── features/    (feature modules)
+     └── models/      (TypeScript interfaces)
+
+  9. Type everything with TypeScript interfaces/models.
+
+  10. Handle errors gracefully — never show raw error to user.
+
+
+* Question 100
+  What challenges have you faced in Angular projects?
+* Answer->
+  This is a common behavioral question. Answer from your real experience:
+
+  Challenge 1: Performance with large data
+  "We had an employee list page with 1000+ records. The initial approach was loading all data at once — page was very slow. I solved it by implementing server-side pagination and virtual scrolling. Page load time reduced by 70%."
+
+  Challenge 2: Memory leaks
+  "After navigation, old components were keeping subscriptions alive, causing the app to slow down over time. I implemented the takeUntil pattern with ngOnDestroy in all components. This fixed the memory leak."
+
+  Challenge 3: State management across components
+  "Multiple components needed to know when employee data was updated. I used BehaviorSubject in a shared service to broadcast the update. All subscribed components updated automatically."
+
+  Challenge 4: Large bundle size
+  "Initial page load was slow because all modules loaded at once. I implemented lazy loading for each feature module. Initial bundle size reduced from 4MB to 800KB."
+
+
+* Question 101
+  What is the difference between @Component and @Directive?
+* Answer->
+  @Component - Has a template (HTML view). Represents a UI element.
+  @Directive - No template. Just adds behavior/logic to existing HTML elements.
+
+  @Component is actually a @Directive with a template!
+
+  @Directive example (no template):
+  @Directive({ selector: '[appAutoFocus]' })
+  export class AutoFocusDirective {
+    constructor(private el: ElementRef) {}
+    ngOnInit() {
+      this.el.nativeElement.focus();
+    }
+  }
+
+  Usage: <input appAutoFocus type="text"> ← Input gets focus automatically
+
+  In our project, we had directives for: auto-focus, input masking, permission check, tooltip, etc.
+
+
+* Question 102
+  What is the forRoot() and forChild() pattern in Angular?
+* Answer->
+  forRoot() - Called once in AppModule (root). Sets up the module with providers (services).
+  forChild() - Called in Feature Modules. Adds routes/functionality without creating new service instances.
+
+  Example:
+  AppModule: RouterModule.forRoot(routes)  ← Creates router service
+  FeatureModule: RouterModule.forChild(featureRoutes)  ← Just adds routes, no new service
+
+  Why this pattern?
+  If you call forRoot() in a lazy-loaded module, it creates a NEW instance of the service. This breaks singleton pattern.
+  forChild() avoids this problem.
+
+  Custom module example:
+  @NgModule({})
+  export class MyLibModule {
+    static forRoot(): ModuleWithProviders {
+      return { ngModule: MyLibModule, providers: [MyLibService] };
+    }
+    static forChild(): ModuleWithProviders {
+      return { ngModule: MyLibModule, providers: [] }; // No providers!
+    }
+  }
+
+
+* Question 103
+  How do you implement a confirmation dialog in Angular Material?
+* Answer->
+  Use MatDialog service:
+
+  Confirmation Dialog Component:
+  @Component({
+    template: `
+      <h2 mat-dialog-title>{{data.title}}</h2>
+      <mat-dialog-content>{{data.message}}</mat-dialog-content>
+      <mat-dialog-actions>
+        <button mat-button (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="warn" (click)="confirm()">Delete</button>
+      </mat-dialog-actions>
+    `
+  })
+  export class ConfirmDialogComponent {
+    constructor(@Inject(MAT_DIALOG_DATA) public data: any,
+                private dialogRef: MatDialogRef<ConfirmDialogComponent>) {}
+    confirm() { this.dialogRef.close(true); }
+    cancel() { this.dialogRef.close(false); }
+  }
+
+  In Parent Component:
+  deleteEmployee(employee: Employee) {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      data: { title: 'Delete Employee', message: `Delete ${employee.name}?` }
+    });
+
+    dialogRef.afterClosed().subscribe(confirmed => {
+      if (confirmed) {
+        this.employeeService.delete(employee.id).subscribe(() => {
+          this.loadEmployees(); // Refresh list
+        });
+      }
+    });
+  }
+
+
+* Question 104
+  What is the difference between Observable.of() and Observable.from()?
+* Answer->
+  of(): Creates Observable from individual values. Emits values one by one.
+  from(): Creates Observable from array, Promise, or iterable.
+
+  of() example:
+  of(1, 2, 3).subscribe(val => console.log(val)); // Emits: 1, 2, 3
+  of([1, 2, 3]).subscribe(val => console.log(val)); // Emits: [1,2,3] as ONE value (the array)
+
+  from() example:
+  from([1, 2, 3]).subscribe(val => console.log(val)); // Emits: 1, 2, 3 (each element)
+  from(promise).subscribe(val => console.log(val)); // Converts promise to Observable
+
+  Common use:
+  of(null) - Create Observable that emits null (used in error handling to return empty data)
+  from([]) - Create Observable from array/promise
+
+  In our error handling, we used: return of([]) to return empty array when API fails.
+
+
+* Question 105
+  How do you implement real-time notifications in Angular?
+* Answer->
+  For real-time updates, we use SignalR (with ASP.NET Core) or WebSockets.
+
+  Example with SignalR in our enterprise project:
+
+  Install: npm install @microsoft/signalr
+
+  NotificationService:
+  export class NotificationService {
+    private hubConnection: HubConnection;
+    notifications$ = new BehaviorSubject<Notification[]>([]);
+
+    startConnection() {
+      this.hubConnection = new HubConnectionBuilder()
+        .withUrl('/notificationHub', { accessTokenFactory: () => this.authService.getToken() })
+        .build();
+
+      this.hubConnection.start();
+
+      this.hubConnection.on('ReceiveNotification', (notification) => {
+        const current = this.notifications$.value;
+        this.notifications$.next([...current, notification]);
+      });
+    }
+  }
+
+  In our HR portal, we used SignalR to show real-time notifications when an employee's leave request was approved/rejected.
+
+
+============================================================
+  BONUS QUESTIONS - FREQUENTLY ASKED
+============================================================
+
+* Question 106
+  What is the new Angular control flow syntax? (@if, @for)
+* Answer->
+  Angular 17+ introduced new built-in control flow syntax to replace *ngIf and *ngFor.
+
+  Old way:
+  <div *ngIf="isAdmin">Admin Panel</div>
+  <tr *ngFor="let emp of employees; trackBy: trackById">
+
+  New way (Angular 17+):
+  @if (isAdmin) {
+    <div>Admin Panel</div>
+  } @else {
+    <div>No access</div>
+  }
+
+  @for (emp of employees; track emp.id) {
+    <tr>{{emp.name}}</tr>
+  } @empty {
+    <tr>No employees found</tr>
+  }
+
+  Benefits of new syntax:
+  - No need to import CommonModule
+  - @empty block for empty list (no extra *ngIf needed)
+  - track is built-in (like trackBy)
+  - Easier to read and understand
+
+
+* Question 107
+  What is the difference between ngModel and formControlName?
+* Answer->
+  ngModel - Used in Template Driven Forms. Two-way binding.
+  formControlName - Used in Reactive Forms. Connects HTML input to FormControl in TypeScript.
+
+  ngModel example:
+  <input [(ngModel)]="employeeName">
+  Requires: FormsModule in module
+
+  formControlName example:
+  <input formControlName="name">  ← Must be inside [formGroup]="employeeForm"
+  Requires: ReactiveFormsModule in module
+
+  You should NOT mix ngModel and formControlName in same form. They are for different form approaches.
+
+  In enterprise projects, we standardize on Reactive Forms (formControlName) for consistency.
+
+
+* Question 108
+  What is the APP_INITIALIZER token in Angular?
+* Answer->
+  APP_INITIALIZER is used to run some code during application startup, before the app renders.
+
+  Common uses:
+  - Load configuration from server before app starts
+  - Check authentication status on startup
+  - Initialize third-party libraries
+
+  Example: Load app config from server before start:
+  export function loadConfig(configService: ConfigService) {
+    return () => configService.loadConfiguration(); // Returns Promise or Observable
+  }
+
+  @NgModule({
+    providers: [{
+      provide: APP_INITIALIZER,
+      useFactory: loadConfig,
+      deps: [ConfigService],
+      multi: true
+    }]
+  })
+
+  In our enterprise project, we used APP_INITIALIZER to:
+  1. Load Azure App Configuration (feature flags, API URLs) on startup
+  2. Check if user's session token is still valid before showing the app
+
+
+* Question 109
+  What is the difference between @ViewEncapsulation options?
+* Answer->
+  Angular provides view encapsulation to scope CSS styles to a specific component.
+
+  Emulated (default): Angular creates unique CSS class names to make component styles work only inside that component. Other components are not affected.
+
+  None: No encapsulation. Styles apply globally. Other components can be affected.
+
+  ShadowDom: Uses browser's native Shadow DOM. Styles are truly isolated. But has browser support concerns.
+
+  Example:
+  @Component({
+    encapsulation: ViewEncapsulation.None  // or Emulated, ShadowDom
+  })
+
+  In our project, most components use default Emulated encapsulation. We used ViewEncapsulation.None for global theme overrides in the root component only.
+
+
+* Question 110
+  What are some tools you use for debugging Angular apps?
+* Answer->
+  1. Angular DevTools (Chrome Extension)
+   - Inspect component tree
+   - See component state and inputs
+   - Profile change detection performance
+
+  2. Chrome DevTools (F12)
+   - Network tab: See all API calls, response times, errors
+   - Console: JavaScript errors
+   - Sources: Debug TypeScript directly with source maps
+
+  3. Augury (older Angular DevTools alternative)
+
+  4. Redux DevTools (for NgRx debugging)
+   - See all dispatched actions
+   - Time-travel debugging (go back to previous state)
+
+  5. VS Code Debugger
+   - Set breakpoints in TypeScript
+   - Step through code execution
+
+  In our project, we used Angular DevTools and Chrome Network tab most frequently. For NgRx, Redux DevTools was very helpful to trace state changes.
+
+============================================================
+  END OF DOCUMENT
+  Total: 110 Questions | Good Luck with Your Interview!
+  
+  Skills Covered:
+  - Angular Basics, Components, Modules
+  - Data Binding, Directives, Pipes
+  - Services, Dependency Injection
+  - Routing, Guards, Lazy Loading
+  - Forms (Reactive & Template-driven)
+  - RxJS and Observables
+  - Performance Optimization
+  - Security (XSS, CSRF, JWT)
+  - State Management (NgRx)
+  - Angular Material
+  - Testing
+  - Azure Integration
+  - ASP.NET Core + Angular Integration
+============================================================
