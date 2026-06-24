@@ -1,5 +1,5 @@
 ============================================================
-   ANGULAR INTERVIEW QUESTIONS & ANSWERS
+   ANGULAR INTERVIEW QUESTIONS & ANSWERS = FT -Aditya
    For: .NET Full Stack Developer | 2.5 Years Experience
    Skills: Angular, ASP.NET Core, Web API, SQL Server, Azure
 ============================================================
