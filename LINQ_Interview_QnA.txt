@@ -1,0 +1,321 @@
+LINQ INTERVIEW QUESTIONS & ANSWERS (55 Q&A)
+For: ASP.NET Core Web API + Angular + SQL Server developer, 2-3 yrs experience
+===============================================================================
+
+SECTION 1: BASICS
+-----------------
+
+Q1. What is LINQ?
+A1. LINQ (Language Integrated Query) is a set of features in C# (System.Linq
+namespace) that lets you write query operations (filter, sort, group, join,
+aggregate) directly in C# code against collections, databases, XML, etc.,
+using a consistent syntax instead of loops or raw query strings.
+
+Q2. Which namespace is required to use LINQ?
+A2. System.Linq
+
+Q3. Why use LINQ instead of foreach loops?
+A3. LINQ is more readable, declarative (you say "what" not "how"), reduces
+boilerplate code, is type-safe (compile-time checked), and supports both
+in-memory and database queries with the same syntax.
+
+Q4. What are the types of LINQ?
+A4. LINQ to Objects (arrays, lists, collections), LINQ to SQL/Entities
+(Entity Framework, translates to SQL), LINQ to XML (XML documents), and
+LINQ to DataSet (ADO.NET DataTables).
+
+Q5. What is the difference between Query Syntax and Method Syntax?
+A5. Query syntax reads like SQL: "from x in list where x.Age > 18 select x".
+Method syntax uses extension methods and lambdas: "list.Where(x => x.Age >
+18)". Both compile to the same IL. Method syntax is more common in real
+projects because it supports more operators (like Skip, Take) directly.
+
+Q6. What is a lambda expression?
+A6. A short anonymous function, written as "input => expression", used to
+pass logic (like a filter condition) as an argument to LINQ methods.
+Example: x => x.Salary > 50000
+
+Q7. Why are LINQ methods called "extension methods"?
+A7. Because methods like Where, Select, OrderBy are defined as static
+extension methods on IEnumerable<T> (in the Enumerable class), which is
+what allows them to be called on any collection as if they were instance
+methods.
+
+Q8. What is an anonymous type in LINQ?
+A8. A type created on the fly using "new { }" without defining a class,
+commonly used in Select() to project only specific fields.
+Example: list.Select(x => new { x.Name, x.Age })
+
+Q9. What does the "var" keyword have to do with LINQ?
+A9. LINQ queries often return anonymous types or complex generic types
+(like IEnumerable<AnonymousType>), so "var" is used to let the compiler
+infer the type instead of writing it explicitly.
+
+
+SECTION 2: EXECUTION MODEL (IMPORTANT / COMMONLY ASKED)
+---------------------------------------------------------
+
+Q10. What is the difference between IEnumerable and IQueryable?
+A10. IEnumerable executes queries in memory (LINQ to Objects) — it pulls
+all data first, then filters in C#. IQueryable builds an expression tree
+that gets translated into SQL and executed on the database server (used
+with Entity Framework) — only the needed data is returned.
+
+Q11. Why does it matter whether I filter using IEnumerable or IQueryable?
+A11. If you call .Where() on an IQueryable before .ToList(), the filter is
+translated to SQL WHERE and runs on the database (efficient). If you first
+call .ToList() (or use IEnumerable) and then .Where(), all rows are pulled
+into memory first and filtered in C# (slow, wastes memory/bandwidth).
+
+Q12. What is deferred execution in LINQ?
+A12. A LINQ query is not executed when it's defined — it's executed only
+when the result is actually enumerated (via foreach, ToList(), Count(),
+First(), etc.). Until then, it just stores the query definition.
+
+Q13. What is immediate execution? Give examples of methods that cause it.
+A13. Execution that happens right away when the method is called.
+Examples: ToList(), ToArray(), ToDictionary(), Count(), Sum(), First(),
+Any() — these all force the query to run immediately.
+
+Q14. What's a practical bug caused by deferred execution?
+A14. If you build a query, then the underlying data changes, then you
+enumerate the query — you get results based on the CHANGED data, not the
+data at the time you wrote the query, because the query only ran at
+enumeration time, not definition time.
+
+Q15. What is an expression tree?
+A15. A data structure that represents code as data (an "AST") instead of
+compiled executable code. IQueryable providers (like EF Core) use
+expression trees to translate your LINQ lambda into equivalent SQL.
+
+Q16. What is the difference between AsEnumerable() and AsQueryable()?
+A16. AsEnumerable() forces the rest of the query to run in memory (LINQ to
+Objects) even if the source was IQueryable. AsQueryable() converts an
+in-memory IEnumerable into an IQueryable so it can be composed with
+expression-tree-based providers.
+
+
+SECTION 3: FILTERING & PROJECTION
+------------------------------------
+
+Q17. What does the Where() method do?
+A17. Filters a sequence based on a predicate (condition) and returns only
+matching elements. Example: list.Where(x => x.IsActive)
+
+Q18. What does Select() do?
+A18. Projects (transforms) each element into a new form.
+Example: list.Select(x => x.Name) returns just the names.
+
+Q19. What is the difference between Select() and SelectMany()?
+A19. Select() returns one output item per input item (can produce a
+collection of collections). SelectMany() flattens nested collections into
+a single flat sequence.
+Example: list of Orders each having a list of Items ->
+SelectMany(o => o.Items) gives one flat list of all items across orders.
+
+Q20. Give a real use case for SelectMany.
+A20. Flattening a list of students where each student has a list of
+courses, into a single flat list of all (student, course) enrollments.
+
+Q21. What does the "let" keyword do in query syntax?
+A21. Introduces a temporary variable inside a query to store an
+intermediate calculation, avoiding repeated computation.
+Example: from x in list let total = x.Price * x.Qty where total > 100
+select total
+
+
+SECTION 4: SORTING & GROUPING
+---------------------------------
+
+Q22. What does OrderBy() / OrderByDescending() do?
+A22. Sorts a sequence in ascending / descending order based on a key.
+Example: list.OrderBy(x => x.Name)
+
+Q23. What does ThenBy() do?
+A23. Applies a secondary sort after OrderBy(), used for multi-column
+sorting. Example: list.OrderBy(x => x.Dept).ThenBy(x => x.Name)
+
+Q24. Is LINQ's sort stable (does it preserve original order of equal
+keys)?
+A24. Yes, OrderBy/OrderByDescending in LINQ to Objects perform a stable
+sort — elements with equal keys keep their original relative order.
+
+Q25. What does GroupBy() do?
+A25. Groups elements that share a common key into groups (IGrouping<TKey,
+TElement>), similar to SQL's GROUP BY.
+Example: list.GroupBy(x => x.Department)
+
+Q26. How do you group by multiple columns/keys?
+A26. Group by an anonymous type combining the keys:
+list.GroupBy(x => new { x.Dept, x.City })
+
+Q27. How do you get the count of items in each group after GroupBy?
+A27. list.GroupBy(x => x.Dept).Select(g => new { Dept = g.Key, Count =
+g.Count() })
+
+
+SECTION 5: JOINING DATA
+---------------------------
+
+Q28. What does Join() do in LINQ?
+A28. Performs an inner join between two collections based on matching
+keys, similar to SQL INNER JOIN.
+Example: employees.Join(departments, e => e.DeptId, d => d.Id, (e, d) =>
+new { e.Name, d.DeptName })
+
+Q29. What is GroupJoin() and how is it different from Join()?
+A29. GroupJoin() performs a join but groups matching elements from the
+second collection under each element of the first (like a LEFT JOIN with
+grouped results), whereas Join() produces a flat, one-row-per-match result
+like an INNER JOIN.
+
+Q30. How do you simulate a LEFT JOIN using LINQ?
+A30. Use GroupJoin() followed by SelectMany() with DefaultIfEmpty():
+employees.GroupJoin(departments, e => e.DeptId, d => d.Id, (e, deptGroup)
+=> new { e, deptGroup })
+.SelectMany(x => x.deptGroup.DefaultIfEmpty(), (x, d) => new { x.e.Name,
+DeptName = d?.DeptName })
+
+Q31. What does DefaultIfEmpty() do?
+A31. Returns the sequence unchanged if it has elements, or a sequence with
+a single default value (null for reference types) if it's empty — mainly
+used to enable LEFT JOIN behavior.
+
+
+SECTION 6: SINGLE-ELEMENT & AGGREGATE METHODS
+-------------------------------------------------
+
+Q32. Difference between First() and FirstOrDefault()?
+A32. First() throws an exception (InvalidOperationException) if no element
+matches. FirstOrDefault() returns the default value (null for reference
+types, 0 for int, etc.) instead of throwing.
+
+Q33. Difference between Single() and SingleOrDefault()?
+A33. Single() expects exactly one matching element and throws if there are
+zero or more than one. SingleOrDefault() returns default if zero elements,
+but still throws if more than one is found.
+
+Q34. When would you use Single() over First()?
+A34. When you expect the query to logically return exactly one result
+(e.g., fetching a record by unique ID), and you want an exception raised
+if that assumption is violated (data integrity check).
+
+Q35. What does Any() do? How is it different from Count() > 0?
+A35. Any() checks if at least one element matches a condition and stops as
+soon as it finds one (short-circuits) — more efficient. Count() > 0
+iterates through the entire sequence to count all elements first, which is
+wasteful just to check existence.
+
+Q36. What does All() do?
+A36. Returns true only if every element in the sequence satisfies the
+given condition.
+
+Q37. What does Contains() do?
+A37. Checks whether a sequence contains a specific value.
+Example: list.Contains(5)
+
+Q38. What aggregate functions does LINQ provide?
+A38. Count(), Sum(), Average(), Min(), Max(), and Aggregate() (for custom
+accumulation logic).
+
+Q39. What does Aggregate() do? Give an example.
+A39. Applies an accumulator function over a sequence to reduce it to a
+single value.
+Example: numbers.Aggregate((acc, x) => acc + x) — sums all numbers (like a
+manual Sum()).
+
+Q40. Difference between Count() and LongCount()?
+A40. Count() returns an int and can overflow for very large sequences.
+LongCount() returns a long, used for very large collections.
+
+
+SECTION 7: SET OPERATIONS & PARTITIONING
+--------------------------------------------
+
+Q41. What does Distinct() do?
+A41. Removes duplicate elements from a sequence based on default equality
+comparison.
+
+Q42. Difference between Union() and Concat()?
+A42. Union() combines two sequences and removes duplicates. Concat()
+combines two sequences and keeps all elements, including duplicates.
+
+Q43. What does Intersect() do?
+A43. Returns only the elements that are common to both sequences.
+
+Q44. What does Except() do?
+A44. Returns elements from the first sequence that are NOT present in the
+second sequence.
+
+Q45. Difference between Skip() and Take()?
+A45. Skip(n) bypasses the first n elements. Take(n) returns only the first
+n elements. Commonly combined for pagination: list.Skip((page-1)*size)
+.Take(size)
+
+Q46. Difference between SkipWhile() and TakeWhile()?
+A46. SkipWhile() skips elements as long as a condition is true, then
+returns the rest (stops skipping at first false). TakeWhile() takes
+elements as long as a condition is true, and stops at the first false —
+unlike Where(), it doesn't scan the whole collection.
+
+Q47. What does ElementAt() vs ElementAtOrDefault() do?
+A47. ElementAt(i) returns the element at index i and throws if out of
+range. ElementAtOrDefault(i) returns default value instead of throwing.
+
+Q48. What does Reverse() do?
+A48. Reverses the order of elements in a sequence.
+
+Q49. What does Zip() do?
+A49. Combines two sequences element-by-element using a function, pairing
+up items by position.
+Example: names.Zip(ages, (n, a) => $"{n} is {a}")
+
+
+SECTION 8: CONVERSION METHODS
+---------------------------------
+
+Q50. Difference between ToList() and ToArray()?
+A50. ToList() converts a sequence to a resizable List<T>. ToArray()
+converts it to a fixed-size array. Both force immediate execution.
+
+Q51. What does ToDictionary() do?
+A51. Converts a sequence into a Dictionary<TKey, TValue> using a key
+selector (and optional value selector).
+Example: list.ToDictionary(x => x.Id, x => x.Name)
+
+Q52. What does ToLookup() do, and how is it different from ToDictionary()?
+A52. ToLookup() is like ToDictionary() but allows multiple values per key
+(one-to-many), similar to a grouped dictionary. ToDictionary() requires
+unique keys and throws if duplicates exist.
+
+
+SECTION 9: PRACTICAL / REAL-WORLD & PERFORMANCE
+----------------------------------------------------
+
+Q53. In an ASP.NET Core Web API with EF Core, why should you avoid calling
+.ToList() too early in a query chain?
+A53. Because .ToList() forces immediate execution and pulls all matching
+rows into memory as an IEnumerable. Any further Where/OrderBy/Select
+called after that runs in C# memory instead of being translated to SQL —
+losing database-side filtering, indexing benefits, and network efficiency.
+
+Q54. How would you write a LINQ query to find duplicate values in a list?
+A54. list.GroupBy(x => x).Where(g => g.Count() > 1).Select(g => g.Key)
+— groups by value, keeps only groups with more than one occurrence.
+
+Q55. When would you prefer a stored procedure/raw SQL over LINQ-to-Entities?
+A55. For complex reporting queries, bulk operations, or queries needing
+heavy DB-specific optimization (query hints, temp tables) where EF's
+generated SQL would be inefficient or hard to control — LINQ is great for
+standard CRUD and moderately complex queries, but not always ideal for
+very complex analytical SQL.
+
+===============================================================================
+TIP FOR INTERVIEW: If you only have time to deeply understand 5 things,
+make it these — they get asked in almost every .NET interview:
+1. IEnumerable vs IQueryable (Q10-11)
+2. Deferred vs Immediate execution (Q12-14)
+3. First/Single/Any differences (Q32-36)
+4. GroupBy + Join (Q25-30)
+5. Writing a "find duplicates" or "group and count" query live (Q54)
+===============================================================================

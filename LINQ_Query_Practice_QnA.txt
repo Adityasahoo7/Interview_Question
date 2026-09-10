@@ -1,0 +1,377 @@
+LINQ QUERY-BASED PRACTICE (60 CODING QUESTIONS WITH SOLUTIONS)
+For: ASP.NET Core Web API + Angular + SQL Server developer, interview prep
+===============================================================================
+
+HOW TO USE THIS FILE
+---------------------
+Every question below is solved against the sample data defined here. Read
+this data model once, then all 60 questions/answers make direct sense.
+Try writing the query yourself first, then check the answer.
+
+SAMPLE DATA MODEL (paste this once, e.g. in LINQPad, to test every query)
+---------------------------------------------------------------------------
+
+public class Employee
+{
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public string Department { get; set; }
+    public decimal Salary { get; set; }
+    public string City { get; set; }
+    public int Age { get; set; }
+}
+
+List<Employee> employees = new List<Employee>
+{
+    new Employee{ Id=1, Name="Amit",   Department="IT",      Salary=55000, City="Mumbai", Age=28 },
+    new Employee{ Id=2, Name="Priya",  Department="IT",      Salary=62000, City="Pune",   Age=31 },
+    new Employee{ Id=3, Name="Rahul",  Department="HR",      Salary=45000, City="Mumbai", Age=26 },
+    new Employee{ Id=4, Name="Sneha",  Department="HR",      Salary=48000, City="Delhi",  Age=29 },
+    new Employee{ Id=5, Name="Vikram", Department="Finance", Salary=70000, City="Mumbai", Age=35 },
+    new Employee{ Id=6, Name="Neha",   Department="Finance", Salary=65000, City="Pune",   Age=30 },
+    new Employee{ Id=7, Name="Karan",  Department="IT",      Salary=58000, City="Delhi",  Age=27 },
+    new Employee{ Id=8, Name="Pooja",  Department="HR",      Salary=50000, City="Mumbai", Age=32 },
+    new Employee{ Id=9, Name="Arjun",  Department="Finance", Salary=72000, City="Delhi",  Age=40 },
+    new Employee{ Id=10,Name="Divya",  Department="IT",      Salary=60000, City="Pune",   Age=29 }
+};
+
+// Used only in the JOIN section (Q21-26)
+public class Dept { public int Id; public string Name; }
+public class Emp2 { public int Id; public string Name; public int DeptId; }
+
+List<Dept> depts = new List<Dept>
+{
+    new Dept{ Id=1, Name="IT" }, new Dept{ Id=2, Name="HR" },
+    new Dept{ Id=3, Name="Finance" }, new Dept{ Id=4, Name="Admin" } // Admin has no employees
+};
+List<Emp2> emps2 = new List<Emp2>
+{
+    new Emp2{ Id=1, Name="Amit",  DeptId=1 },
+    new Emp2{ Id=2, Name="Rahul", DeptId=2 },
+    new Emp2{ Id=3, Name="Vikram",DeptId=3 },
+    new Emp2{ Id=4, Name="Karan", DeptId=1 },
+    new Emp2{ Id=5, Name="Extra", DeptId=99 } // no matching department
+};
+
+// Used only for SelectMany (Q9-10)
+public class Order { public int OrderId; public decimal Amount; }
+public class Customer { public int Id; public string Name; public List<Order> Orders; }
+
+List<Customer> customers = new List<Customer>
+{
+    new Customer{ Id=1, Name="Ravi",   Orders = new List<Order>{ new Order{OrderId=101,Amount=500}, new Order{OrderId=102,Amount=1500} } },
+    new Customer{ Id=2, Name="Simran", Orders = new List<Order>{ new Order{OrderId=103,Amount=800} } },
+    new Customer{ Id=3, Name="Zoya",   Orders = new List<Order>() }
+};
+
+// Used for set-operations, TakeWhile/SkipWhile, Aggregate, strings (Q35-38, 41-42, 56-58)
+List<int> numbers = new List<int> { 5, 3, 9, 3, 7, 2, 9, 1, 5, 8 };
+List<int> listA = new List<int> { 1, 2, 3, 4, 5, 6 };
+List<int> listB = new List<int> { 4, 5, 6, 7, 8, 9 };
+List<string> words = new List<string> { "apple", "banana", "apple", "cherry", "banana", "apple", "mango" };
+
+
+SECTION 1: FILTERING (Where)
+===============================================================================
+
+Q1. Get all employees from the "IT" department.
+A1. var result = employees.Where(e => e.Department == "IT").ToList();
+
+Q2. Get all employees with salary greater than 55000.
+A2. var result = employees.Where(e => e.Salary > 55000).ToList();
+
+Q3. Get employees from Mumbai who are older than 27.
+A3. var result = employees.Where(e => e.City == "Mumbai" && e.Age > 27).ToList();
+
+Q4. Get employees whose name starts with "A" OR "P".
+A4. var result = employees.Where(e => e.Name.StartsWith("A") || e.Name.StartsWith("P")).ToList();
+
+Q5. Get all employees who are NOT in the "HR" department.
+A5. var result = employees.Where(e => e.Department != "HR").ToList();
+
+
+SECTION 2: PROJECTION (Select / SelectMany)
+===============================================================================
+
+Q6. Get only Name and Salary of every employee (shape a new object).
+A6. var result = employees.Select(e => new { e.Name, e.Salary }).ToList();
+
+Q7. Get a plain List<string> of employee names.
+A7. List<string> names = employees.Select(e => e.Name).ToList();
+
+Q8. Project each employee's ANNUAL salary (Salary * 12).
+A8. var result = employees.Select(e => new { e.Name, AnnualSalary = e.Salary * 12 }).ToList();
+
+Q9. Flatten every customer's orders into one single list of Order objects.
+A9. var allOrders = customers.SelectMany(c => c.Orders).ToList();
+
+Q10. Get a flat list of (CustomerName, OrderId, Amount) across all customers.
+A10. var result = customers.SelectMany(c => c.Orders,
+        (c, o) => new { CustomerName = c.Name, o.OrderId, o.Amount }).ToList();
+
+
+SECTION 3: SORTING (OrderBy / OrderByDescending / ThenBy)
+===============================================================================
+
+Q11. Sort employees by salary, highest first.
+A11. var result = employees.OrderByDescending(e => e.Salary).ToList();
+
+Q12. Sort by Department ascending, then by Salary descending within each department.
+A12. var result = employees.OrderBy(e => e.Department)
+        .ThenByDescending(e => e.Salary).ToList();
+
+Q13. Get the top 3 highest-paid employees.
+A13. var result = employees.OrderByDescending(e => e.Salary).Take(3).ToList();
+
+Q14. Sort employees by name length first, then alphabetically.
+A14. var result = employees.OrderBy(e => e.Name.Length).ThenBy(e => e.Name).ToList();
+
+
+SECTION 4: GROUPING (GroupBy)
+===============================================================================
+
+Q15. Group employees by Department.
+A15. var result = employees.GroupBy(e => e.Department).ToList();
+     // each group has .Key (department name) and the matching employees
+
+Q16. Get the count of employees in each department.
+A16. var result = employees.GroupBy(e => e.Department)
+        .Select(g => new { Department = g.Key, Count = g.Count() }).ToList();
+
+Q17. Get the average salary per department.
+A17. var result = employees.GroupBy(e => e.Department)
+        .Select(g => new { Department = g.Key, AvgSalary = g.Average(e => e.Salary) }).ToList();
+
+Q18. Find the department with the highest TOTAL salary payout.
+A18. var result = employees.GroupBy(e => e.Department)
+        .Select(g => new { Department = g.Key, Total = g.Sum(e => e.Salary) })
+        .OrderByDescending(x => x.Total)
+        .First();
+
+Q19. Group employees by City AND Department together (composite key).
+A19. var result = employees.GroupBy(e => new { e.City, e.Department })
+        .Select(g => new { g.Key.City, g.Key.Department, Count = g.Count() }).ToList();
+
+Q20. Get the highest-paid employee WITHIN each department (Top-1 per group).
+A20. var result = employees.GroupBy(e => e.Department)
+        .Select(g => g.OrderByDescending(e => e.Salary).First())
+        .ToList();
+
+
+SECTION 5: JOINING (Join / GroupJoin / Left Join) -- uses emps2 & depts
+===============================================================================
+
+Q21. Inner join Emp2 with Dept to show employee name with department name.
+A21. var result = emps2.Join(depts,
+        e => e.DeptId, d => d.Id,
+        (e, d) => new { e.Name, DeptName = d.Name }).ToList();
+     // Emp2 "Extra" (DeptId=99) is dropped automatically -- inner join.
+
+Q22. Get distinct department NAMES that actually have at least one employee.
+A22. var result = emps2.Join(depts, e => e.DeptId, d => d.Id, (e, d) => d.Name)
+        .Distinct().ToList();
+
+Q23. Get every department with its list of employees, INCLUDING empty departments (like "Admin").
+A23. var result = depts.GroupJoin(emps2,
+        d => d.Id, e => e.DeptId,
+        (d, empGroup) => new { Department = d.Name, Employees = empGroup.ToList() })
+        .ToList();
+
+Q24. LEFT JOIN: show every employee with department name, or "Unknown" if no match.
+A24. var result = emps2.GroupJoin(depts, e => e.DeptId, d => d.Id, (e, dGroup) => new { e, dGroup })
+        .SelectMany(x => x.dGroup.DefaultIfEmpty(),
+            (x, d) => new { x.e.Name, DeptName = d?.Name ?? "Unknown" })
+        .ToList();
+     // "Extra" will show DeptName = "Unknown"
+
+Q25. Get employee count per department name using Join + GroupBy together.
+A25. var result = emps2.Join(depts, e => e.DeptId, d => d.Id, (e, d) => d.Name)
+        .GroupBy(name => name)
+        .Select(g => new { Department = g.Key, Count = g.Count() }).ToList();
+
+Q26. Find departments that have NO employees at all.
+A26. var result = depts.Where(d => !emps2.Any(e => e.DeptId == d.Id))
+        .Select(d => d.Name).ToList();
+     // returns "Admin"
+
+
+SECTION 6: AGGREGATION (Count, Sum, Average, Min, Max, Aggregate)
+===============================================================================
+
+Q27. Get the total number of employees.
+A27. int total = employees.Count();
+
+Q28. Get the total sum of all salaries.
+A28. decimal totalSalary = employees.Sum(e => e.Salary);
+
+Q29. Get the average salary of all employees.
+A29. decimal avgSalary = employees.Average(e => e.Salary);
+
+Q30. Get the maximum and minimum salary.
+A30. decimal max = employees.Max(e => e.Salary);
+     decimal min = employees.Min(e => e.Salary);
+
+Q31. Get total salary paid, department-wise.
+A31. var result = employees.GroupBy(e => e.Department)
+        .Select(g => new { g.Key, Total = g.Sum(e => e.Salary) }).ToList();
+
+Q32. Use Aggregate() to build a single comma-separated string of all employee names.
+A32. string names = employees.Select(e => e.Name)
+        .Aggregate((acc, name) => acc + ", " + name);
+
+Q33. Use Aggregate() to find the employee with the maximum salary (without Max/OrderBy).
+A33. var topEarner = employees.Aggregate((maxEmp, current) =>
+        current.Salary > maxEmp.Salary ? current : maxEmp);
+
+
+SECTION 7: SET OPERATIONS (Distinct / Union / Intersect / Except / Concat)
+===============================================================================
+
+Q34. Get distinct department names from the employee list.
+A34. var result = employees.Select(e => e.Department).Distinct().ToList();
+
+Q35. Find common elements between listA and listB (Intersect).
+A35. var result = listA.Intersect(listB).ToList();  // => 4, 5, 6
+
+Q36. Find elements present in listA but NOT in listB (Except).
+A36. var result = listA.Except(listB).ToList();      // => 1, 2, 3
+
+Q37. Combine listA and listB, removing duplicates (Union).
+A37. var result = listA.Union(listB).ToList();        // => 1,2,3,4,5,6,7,8,9
+
+Q38. Combine listA and listB, KEEPING duplicates (Concat).
+A38. var result = listA.Concat(listB).ToList();        // => 1,2,3,4,5,6,4,5,6,7,8,9
+
+
+SECTION 8: PARTITIONING (Skip / Take / SkipWhile / TakeWhile / Pagination)
+===============================================================================
+
+Q39. Implement pagination: get page 2 of employees, with page size 3 (sorted by Id).
+A39. int pageNumber = 2, pageSize = 3;
+     var result = employees.OrderBy(e => e.Id)
+        .Skip((pageNumber - 1) * pageSize)
+        .Take(pageSize)
+        .ToList();
+
+Q40. Get all employees EXCEPT the top 4 highest paid.
+A40. var result = employees.OrderByDescending(e => e.Salary).Skip(4).ToList();
+
+Q41. From `numbers` {5,3,9,3,7,2,9,1,5,8}, take elements from the start until you
+     hit a value greater than 5 (stop at first such value).
+A41. var result = numbers.TakeWhile(n => n <= 5).ToList();  // => 5, 3
+
+Q42. From `numbers`, skip elements while they are less than 5, then return the rest.
+A42. var result = numbers.SkipWhile(n => n < 5).ToList();   // => 5,3,9,3,7,2,9,1,5,8 (starts checking from index 0: 5 is not < 5, so nothing skipped)
+
+
+SECTION 9: ELEMENT OPERATIONS (First / FirstOrDefault / Single / ElementAt)
+===============================================================================
+
+Q43. Get the first employee found in the "Finance" department.
+A43. var result = employees.First(e => e.Department == "Finance");
+
+Q44. Safely get the first employee with salary > 100000 (none exists) without a crash.
+A44. var result = employees.FirstOrDefault(e => e.Salary > 100000);
+     // returns null -- always null-check before using result.Name etc.
+
+Q45. Get the one employee with Id = 5, and understand what happens if two employees
+     shared that Id.
+A45. var result = employees.Single(e => e.Id == 5);
+     // Single() throws InvalidOperationException if zero OR more than one match is found.
+
+Q46. Get the employee at the 3rd position (index 2) in the list.
+A46. var result = employees.ElementAt(2);
+     // use ElementAtOrDefault(2) instead if the index might be out of range.
+
+
+SECTION 10: QUANTIFIERS (Any / All / Contains)
+===============================================================================
+
+Q47. Check if ANY employee earns more than 70000.
+A47. bool hasHighEarner = employees.Any(e => e.Salary > 70000);
+
+Q48. Check if ALL employees are older than 20.
+A48. bool allAdults = employees.All(e => e.Age > 20);
+
+Q49. Check whether the number 9 exists in the `numbers` list.
+A49. bool exists = numbers.Contains(9);
+
+
+SECTION 11: CONVERSION (ToDictionary / ToLookup)
+===============================================================================
+
+Q50. Convert the employee list into a Dictionary<int, string> of Id -> Name.
+A50. Dictionary<int, string> dict = employees.ToDictionary(e => e.Id, e => e.Name);
+
+Q51. Convert the employee list into a Lookup grouped by Department
+     (like a dictionary that allows multiple values per key).
+A51. ILookup<string, Employee> lookup = employees.ToLookup(e => e.Department);
+     var itEmployees = lookup["IT"]; // instant access, no exception if key missing
+
+
+SECTION 12: REAL-WORLD / MIXED PRACTICAL PROBLEMS
+===============================================================================
+
+Q52. Find duplicate values in the `numbers` list.
+A52. var duplicates = numbers.GroupBy(n => n)
+        .Where(g => g.Count() > 1)
+        .Select(g => g.Key).ToList();   // => 3, 9, 5
+
+Q53. Find the word that occurs most frequently in the `words` list.
+A53. var mostFrequent = words.GroupBy(w => w)
+        .OrderByDescending(g => g.Count())
+        .First().Key;   // => "apple"
+
+Q54. Find the SECOND highest salary among all employees.
+A54. var secondHighest = employees.Select(e => e.Salary)
+        .Distinct()
+        .OrderByDescending(s => s)
+        .Skip(1)
+        .First();
+     // Distinct() first avoids getting the same value twice if two employees tie for 1st.
+
+Q55. Find employees who earn MORE than the average salary of their own department.
+A55. var result = employees.Where(e =>
+        e.Salary > employees.Where(x => x.Department == e.Department)
+                             .Average(x => x.Salary))
+        .ToList();
+
+Q56. Count the number of vowels in a given string using LINQ.
+A56. string text = "Interview Preparation";
+     int vowelCount = text.ToLower().Count(c => "aeiou".Contains(c));
+
+Q57. Reverse a string using LINQ (without Array.Reverse or a loop).
+A57. string input = "LINQ";
+     string reversed = new string(input.Reverse().ToArray());
+
+Q58. Check if a string is a palindrome using LINQ.
+A58. string input = "madam";
+     bool isPalindrome = input.SequenceEqual(input.Reverse());
+
+Q59. Find employees who live in a city where at least one OTHER employee from a
+     DIFFERENT department also lives (i.e., cities shared across departments).
+A59. var result = employees
+        .GroupBy(e => e.City)
+        .Where(g => g.Select(e => e.Department).Distinct().Count() > 1)
+        .SelectMany(g => g)
+        .ToList();
+
+Q60. For each city, get the count of employees and their combined salary total.
+A60. var result = employees.GroupBy(e => e.City)
+        .Select(g => new {
+            City = g.Key,
+            EmployeeCount = g.Count(),
+            TotalSalary = g.Sum(e => e.Salary)
+        }).ToList();
+
+===============================================================================
+PRACTICE TIP: Don't just read the answers. Paste the "SAMPLE DATA MODEL" block
+into LINQPad (or a Console App / .NET Fiddle) once, then retype each query
+yourself from the question alone before checking the answer. That's what
+actually builds interview-speed recall -- reading code and writing code from
+memory use very different muscles.
+
+If an interviewer changes the question slightly (e.g., "now do it in query
+syntax" or "now do it without GroupBy"), being able to rebuild these from
+first principles matters more than memorizing the exact line.
+===============================================================================
